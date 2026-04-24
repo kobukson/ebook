@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Итоговый тест за Раздел 2: Технологии AR</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Дополнительные стили для унификации с остальными уроками */
+        .progress-container { margin-bottom: 20px; }
+        .progress-bar { height: 10px; background: #eee; border-radius: 5px; overflow: hidden; }
+        #progress-fill { height: 100%; background: #4caf50; width: 0%; transition: width 0.3s; }
+        
+        .question-block { display: none; animation: fadeIn 0.4s; }
+        .question-block.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .options { display: grid; gap: 10px; margin-top: 20px; }
+        .option { 
+            background: #f8f9fa; 
+            border: 2px solid #dee2e6; 
+            padding: 15px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .option:hover { background: #eef2f7; border-color: #1e88e5; }
+        .option.selected { 
+            background: #e3f2fd; 
+            border-color: #1e88e5; 
+            color: #1565c0; 
+            box-shadow: 0 2px 8px rgba(30,136,229,0.2); 
+        }
+
+        .controls { display: flex; justify-content: space-between; margin-top: 30px; gap: 10px; }
+        
+        .btn-prev, .btn-next, .btn-finish {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .btn-prev { background: #6c757d; color: white; }
+        .btn-next { background: #1e88e5; color: white; }
+        .btn-finish { background: #4caf50; color: white; display: none; }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        #result-screen { text-align: center; display: none; }
+        .score-circle { 
+            width: 150px; height: 150px; background: #1a237e; color: white; 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+            font-size: 36px; margin: 20px auto; font-weight: bold; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .feedback-card { 
+            background: #e8f5e9; 
+            border: 2px solid #4caf50; 
+            padding: 20px; 
+            border-radius: 15px; 
+            margin-top: 20px; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Итоговый тест</h1>
+    <span class="subtitle">Раздел 2: Дополненная реальность в Unity</span>
+
+    <div class="card" id="quiz-screen">
+        <div class="progress-container">
+            <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;">
+                <span id="progress-text">Вопрос 1 из 10</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div id="quiz-container">
+            </div>
+
+        <div class="controls">
+            <button class="btn-prev" id="prevBtn" onclick="changeStep(-1)" disabled>Назад</button>
+            <button class="btn-next" id="nextBtn" onclick="changeStep(1)">Далее</button>
+            <button class="btn-finish" id="finishBtn" onclick="showResults()">Завершить</button>
+        </div>
+    </div>
+
+    <div class="card" id="result-screen">
+        <h2 style="border:none;">Результаты тестирования</h2>
+        <div class="score-circle" id="score-text">0/10</div>
+        <p id="feedback-title" style="font-size: 18px; font-weight: bold;"></p>
+        
+        <div class="feedback-card">
+            <p id="feedback-desc"></p>
+        </div>
+        
+        <button class="btn-next" style="margin-top: 25px;" onclick="location.reload()">Пройти еще раз</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "Какая технология используется для одновременной локализации и построения карты в AR?", a: ["GPS-трекинг", "SLAM", "Lidar Scan", "Raycasting"], c: 1 },
+        { q: "Какой компонент в AR Foundation отвечает за преобразование координат реального мира в Unity?", a: ["AR Session", "AR Camera Manager", "AR Session Origin", "AR Plane Manager"], c: 2 },
+        { q: "Что необходимо указать в Reference Image Library для точного масштабирования объекта?", a: ["Вес изображения", "Физический размер маркера в метрах", "Разрешение в пикселях", "Название компании"], c: 1 },
+        { q: "Какой датчик смартфона помогает системе AR понимать наклон и ориентацию устройства?", a: ["Акселерометр", "Гироскоп", "Магнитометр", "Все перечисленное"], c: 3 },
+        { q: "Зачем нужны 'Якоря' (AR Anchors)?", a: ["Для удаления лишних объектов", "Для фиксации виртуальных объектов в точках мира", "Для ускорения загрузки", "Для смены цвета"], c: 1 },
+        { q: "Где в Unity настраивается поддержка платформ ARCore и ARKit?", a: ["Asset Store", "Project Settings -> XR Plug-in Management", "Hierarchy", "Console"], c: 1 },
+        { q: "Какое требование к маркеру является ключевым для стабильного AR?", a: ["Высокая контрастность и детализация", "Только ч/б цвета", "Минимум деталей", "Большой размер файла"], c: 0 },
+        { q: "Что произойдет, если в бесплатной версии Web-AR загрузить модель более 10 МБ?", a: ["Она сожмется", "Проект может не запуститься", "Удалится текстура", "Изменится маркер"], c: 1 },
+        { q: "Какой компонент нужен для распознавания плоских маркеров?", a: ["AR Raycast Manager", "AR Tracked Image Manager", "AR Point Cloud", "AR Face Manager"], c: 1 },
+        { q: "Как называется процесс определения точки поверхности при нажатии на экран?", a: ["Baking", "Raycasting", "Mapping", "Instantiating"], c: 1 }
+    ];
+
+    let currentStep = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+
+    function initQuiz() {
+        const container = document.getElementById('quiz-container');
+        quizData.forEach((data, index) => {
+            const block = document.createElement('div');
+            block.className = `question-block ${index === 0 ? 'active' : ''}`;
+            
+            const qTitle = document.createElement('h3');
+            qTitle.style.color = '#1a237e';
+            qTitle.innerText = `${index + 1}. ${data.q}`;
+            block.appendChild(qTitle);
+
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+
+            data.a.forEach((opt, i) => {
+                const optBtn = document.createElement('div');
+                optBtn.className = `option ${userAnswers[index] === i ? 'selected' : ''}`;
+                optBtn.innerText = opt;
+                optBtn.onclick = () => selectOption(index, i);
+                optionsDiv.appendChild(optBtn);
+            });
+
+            block.appendChild(optionsDiv);
+            container.appendChild(block);
+        });
+        updateProgress();
+    }
+
+    function selectOption(qIdx, oIdx) {
+        userAnswers[qIdx] = oIdx;
+        const blocks = document.querySelectorAll('.question-block');
+        const options = blocks[qIdx].querySelectorAll('.option');
+        options.forEach((opt, i) => {
+            opt.classList.toggle('selected', i === oIdx);
+        });
+    }
+
+    function changeStep(delta) {
+        const blocks = document.querySelectorAll('.question-block');
+        blocks[currentStep].classList.remove('active');
+        currentStep += delta;
+        blocks[currentStep].classList.add('active');
+
+        document.getElementById('prevBtn').disabled = currentStep === 0;
+        
+        if (currentStep === quizData.length - 1) {
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('finishBtn').style.display = 'inline-block';
+        } else {
+            document.getElementById('nextBtn').style.display = 'inline-block';
+            document.getElementById('finishBtn').style.display = 'none';
+        }
+        
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const progress = ((currentStep + 1) / quizData.length) * 100;
+        document.getElementById('progress-fill').style.width = progress + '%';
+        document.getElementById('progress-text').innerText = `Вопрос ${currentStep + 1} из ${quizData.length}`;
+        document.getElementById('progress-percent').innerText = `${Math.round(progress)}%`;
+    }
+
+    function showResults() {
+        if (userAnswers.includes(null)) {
+            alert("Пожалуйста, ответьте на все вопросы!");
+            return;
+        }
+
+        let score = 0;
+        userAnswers.forEach((ans, i) => {
+            if (ans === quizData[i].c) score++;
+        });
+
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'block';
+        document.getElementById('score-text').innerText = `${score}/${quizData.length}`;
+
+        const title = document.getElementById('feedback-title');
+        const desc = document.getElementById('feedback-desc');
+
+        if(score === quizData.length) {
+            title.innerText = "Превосходно!";
+            desc.innerText = "Вы в совершенстве освоили технологии дополненной реальности. Вы понимаете как аппаратную, так и программную часть SLAM-систем.";
+        } else if(score >= 7) {
+            title.innerText = "Хороший результат!";
+            desc.innerText = "Вы уверенно ориентируетесь в компонентах AR Foundation. Небольшое повторение темы с якорями и датчиками сделает ваши знания идеальными.";
+        } else {
+            title.innerText = "Стоит повторить материал";
+            desc.innerText = "Дополненная реальность — сложная тема. Попробуйте еще раз изучить принципы работы AR Session Origin и требования к маркерам.";
+        }
+    }
+
+    initQuiz();
+</script>
+
+</body>
+</html>

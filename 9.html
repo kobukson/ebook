@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9. Дружественный интерфейс. Разработка проекта</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">Содержание</div>
+    
+    <div class="sidebar-category">Программирование в C#. Основы ООП</div>
+    <div class="sidebar-links">
+        <a href="1.html">1 Основы ООП. Интерфейс приложения</a>
+        <a href="2.html">2 Обработка событий. Решение задач</a>
+        <a href="3.html">3 Практическая Обработка событий. Решение задач</a>
+        <a href="4.html">4 Решение задач с использованием разветвляющихся алгоритмов</a>
+        <a href="5.html">5 Решение практических задач. Компоненты списков</a>
+        <a href="6.html">6 Проектирование прикладного ПО</a>
+        <a href="7.html">7. Преобразование типов данных. Проектные задачи</a>
+        <a href="8.html">8 Этапы разработки ПО.</a>
+        <a href="9.html">9 Дружественный интерфейс. Разработка проекта</a>
+        <a href="test1.html" class="sidebar-test">Итоговый тест за Раздел 1</a>
+    </div>
+
+    <div class="sidebar-category">Введение в дополненную реальность</div>
+    <div class="sidebar-links">
+        <a href="10.html">10 Введение в виртуальную и дополненную реальность</a>
+        <a href="11.html">11 Онлайн-сервисы для создания дополненной реальности</a>
+        <a href="12.html">12 Практическая работа. Создание дополненной реальности с помощью маркеров в Web-AR studio</a>
+        <a href="test2.html" class="sidebar-test">Итоговый тест за Раздел 2</a>
+    </div>
+
+    <div class="sidebar-category">Создание дополненной реальности в Unity</div>
+    <div class="sidebar-links">
+        <a href="13.html">13 Введение в программирование в Unity</a>
+        <a href="14.html">14 Дополненная реальность с помощью маркеров</a>
+        <a href="15.html">15 Дополненная реальность с помощью маркеров</a>
+        <a href="16.html">16 Дополненная реальность с помощью маркеров. Практическая работа</a>
+        <a href="17.html">17 Основы и жизненный цикл AR</a>
+        <a href="18.html">18 Мировые координаты и привязка объектов</a>
+        <a href="19.html">19 Плоскости и обнаружение поверхностей</a>
+        <a href="20.html">20 AR Plane</a>
+        <a href="21.html">21 Интерактив и физическое взаимодействие</a>
+        <a href="22.html">22 Работа с изображениями и объектами (Маркеры)</a>
+        <a href="23.html">23 Продвинутая геометрия: Лица и Меши</a>
+        <a href="24.html">24 AR Face. Практическая работа</a>
+        <a href="25.html">25 Разработка проекта</a>
+        <a href="test3.html" class="sidebar-test">Итоговый тест за Раздел 3</a>
+    </div>
+
+    <a href="index.html" class="btn-home-white">На главную</a>
+</div>
+
+<div class="container">
+  <h1>Дружественный интерфейс. Разработка проекта</h1>
+  <span class="subtitle">Закрепление навыков ООП и разработка «дружественного» интерфейса</span>
+
+  <div class="card">
+    <h2>1. Дружественный интерфейс (UX/UI)</h2>
+    <p>Сегодня наша цель — создать полноценное приложение. Помните: профессиональный софт должен быть "дружественным" — удобным, эстетичным и понятным пользователю.</p>
+    
+    
+
+    <h3>Повторение: Соответствие терминов ООП</h3>
+    <table>
+      <tr><th>Термин</th><th>Пример в SharpDevelop</th></tr>
+      <tr><td><b>Объект</b></td><td>Кнопка (Button), Форма (Form)</td></tr>
+      <tr><td><b>Свойство</b></td><td>Цвет (BackColor), Текст (Text)</td></tr>
+      <tr><td><b>Событие</b></td><td>Щелчок (Click), Двойной щелчок (DoubleClick)</td></tr>
+      <tr><td><b>Метод</b></td><td>Преобразование типа (Convert.ToSingle)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. Практикум: Приложение «Расстояние между городами РК»</h2>
+    <p>Работа в парах: разделите роли на <b>Дизайнера</b> и <b>Программиста</b>.</p>
+    
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="task-label">Инструкция</span> Техническое задание</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <ul>
+            <li><b>Дизайн:</b> Установите <code>BackColor</code> формы в небесно-голубой цвет. Используйте золотистый шрифт для меток.</li>
+            <li><b>Локализация:</b> Подпишите компоненты на государственном языке: <i>Қала</i> (Город), <i>Қашықтық</i> (Расстояние), <i>Есептеу</i> (Рассчитать).</li>
+            <li><b>Логика:</b> Программа должна принимать скорость и время из TextBox и выводить результат (S = V * T).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="status-badge">Код</span> Реализация вычислений</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <code>
+void Button1Click(object sender, EventArgs e)
+{
+    // Преобразование строковых данных в числовые и расчет
+    float s = Convert.ToSingle(textBox1.Text) * Convert.ToSingle(textBox2.Text);
+    
+    // Вывод в Label
+    labelResult.Text = "Жолдың ұзындығы: " + s.ToString() + " км";
+    
+    // Дублирование вывода в системное окно
+    MessageBox.Show("Есептеу аяқталды!");
+}
+          </code>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="status-badge">Сложный уровень</span> Дифференциация</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <p><b>Для сильных пар:</b> Добавьте компоненты <code>RadioButton</code> для выбора транспорта (Самолет, Поезд, Автомобиль). При выборе транспорта скорость (V) должна подставляться автоматически через разные коэффициенты.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 ИТ-патриотизм:</strong> Качественные приложения на государственном языке — это вклад в имидж суверенного Казахстана и развитие программы «Цифровой Казахстан». Поменяйтесь местами с соседом и оцените "дружественность" их программы!
+  </div>
+
+  <div class="reflection-card">
+    <h2>Рефлексия «Пятерня»</h2>
+    <p>Нарисуйте ладонь и запишите итоги на каждом пальце:</p>
+    <div class="flex-row">
+        <div class="flex-item"><b>М (Мизинец)</b><br>Мысли: что нового узнал?</div>
+        <div class="flex-item"><b>Б (Безымянный)</b><br>Близость к цели: удобен ли мой дизайн?</div>
+        <div class="flex-item"><b>С (Средний)</b><br>Состояние: мое настроение.</div>
+        <div class="flex-item"><b>У (Указательный)</b><br>Услуга: польза моего кода.</div>
+        <div class="flex-item"><b>Б (Большой)</b><br>Бодрость: готовность к новым задачам.</div>
+    </div>
+  </div>
+
+  <div class="homework-card">
+    <h2>Домашнее задание</h2>
+    <ul>
+        <li>Повторить функции преобразования <code>ToSingle</code> и <code>ToString</code>.</li>
+        <li>Изучить эталонный код задачи о самолете (650,6 км/ч) из файла «2 неделя».</li>
+        <li>Продумать: какие еще сакральные места РК можно добавить в маршрут вашего приложения.</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const content = header.nextElementSibling;
+      const isOpen = content.style.display === 'block';
+      document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+      content.style.display = isOpen ? 'none' : 'block';
+    });
+  });
+</script>
+
+</body>
+</html>

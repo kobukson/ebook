@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Итоговый тест за Раздел 1</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Дополнительные стили для работы механики теста */
+        .progress-container { margin-bottom: 20px; }
+        .progress-bar { height: 10px; background: #eee; border-radius: 5px; overflow: hidden; }
+        #progress-fill { height: 100%; background: #4caf50; width: 0%; transition: width 0.3s; }
+        
+        /* Важно: скрываем все вопросы по умолчанию */
+        .question-block { display: none; animation: fadeIn 0.4s; }
+        /* Показываем только активный */
+        .question-block.active { display: block; } 
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .options { display: grid; gap: 10px; margin-top: 20px; }
+        .option { 
+            background: #f8f9fa; 
+            border: 2px solid #dee2e6; 
+            padding: 15px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .option:hover { background: #eef2f7; border-color: #1e88e5; }
+        .option.selected { 
+            background: #e3f2fd; 
+            border-color: #1e88e5; 
+            color: #1565c0; 
+            box-shadow: 0 2px 8px rgba(30,136,229,0.2); 
+        }
+
+        .controls { display: flex; justify-content: space-between; margin-top: 30px; gap: 10px; }
+        
+        /* Стили для кнопок, если они не подтянулись из style.css */
+        .btn-prev, .btn-next, .btn-finish {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .btn-prev { background: #6c757d; color: white; }
+        .btn-next { background: #1e88e5; color: white; }
+        .btn-finish { background: #4caf50; color: white; display: none; }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* Экран результатов */
+        #result-screen { text-align: center; display: none; }
+        .score-circle { 
+            width: 150px; height: 150px; background: #1a237e; color: white; 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+            font-size: 36px; margin: 20px auto; font-weight: bold; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .feedback-card { 
+            background: #e8f5e9; 
+            border: 2px solid #4caf50; 
+            padding: 20px; 
+            border-radius: 15px; 
+            margin-top: 20px; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Итоговое тестирование</h1>
+    <span class="subtitle">Проверка знаний по курсу дополненной реальности</span>
+
+    <div class="card">
+        <div class="progress-container">
+            <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;">
+                <span id="progress-text">Вопрос 1 из 15</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div id="controls" class="controls">
+            <button class="btn-prev" id="prev-btn" onclick="changeQuestion(-1)" disabled>Назад</button>
+            <button class="btn-next" id="next-btn" onclick="changeQuestion(1)">Вперед</button>
+            <button class="btn-finish" id="finish-btn" onclick="showResults()">Завершить тест</button>
+        </div>
+
+        <div id="result-screen">
+            <h2 style="border:none;">Результаты тестирования</h2>
+            <div class="score-circle" id="final-score-val">0/15</div>
+            <p id="result-message" style="font-size: 18px; font-weight: bold;"></p>
+            
+            <div class="feedback-card">
+                <p id="result-desc"></p>
+            </div>
+            
+            <button class="btn-next" style="margin-top: 25px;" onclick="location.reload()">Пройти заново</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const quizQuestions = [
+    { q: "Какой компонент в Vuforia отвечает за привязку объекта к печатному маркеру?", a: ["Image Target", "AR Camera", "Cloud Reco", "Virtual Button"], c: 0 },
+    { q: "Для чего используется компонент AR Session в AR Foundation?", a: ["Для отрисовки моделей", "Для управления жизненным циклом AR и его состоянием", "Для настройки света", "Для физики"], c: 1 },
+    { q: "Какой класс отвечает за преобразование экранных координат нажатия в реальные AR-координаты?", a: ["ARPlaneManager", "ARCameraManager", "ARRaycastManager", "ARAnchorManager"], c: 2 },
+    { q: "В каких координатах работает AR SessionOrigin?", a: ["Локальные", "Экранные", "Мировые (World Space)", "Виртуальные"], c: 2 },
+    { q: "Какое свойство TrackableType в Raycast ищет только горизонтальные поверхности?", a: ["Planes", "PlaneWithinPolygon", "FeaturePoint", "ImageTarget"], c: 1 },
+    { q: "За что отвечает ARPointCloudManager?", a: ["За меш лица", "За визуализацию облака точек окружения", "За маркеры", "За видео"], c: 1 },
+    { q: "Какой компонент необходим для отслеживания 2D-изображений?", a: ["ARTrackedImageManager", "ARPlaneManager", "ARFaceManager", "ARMeshManager"], c: 0 },
+    { q: "Что такое ARAnchor (Якорь)?", a: ["UI инструмент", "Точка, сохраняющая позицию в реальном мире", "Источник света", "Звуковой файл"], c: 1 },
+    { q: "Где настраивается Facing Direction (User/World) для фронтальной камеры?", a: ["AR Session", "AR Camera Manager", "AR Face Manager", "AR Session Origin"], c: 1 },
+    { q: "Как добавить новый материал на лицо в ARFace?", a: ["Material.SetFace()", "Назначить в Renderer префаба AR Face", "Через ARSession", "Метод Update()"], c: 1 },
+    { q: "Что нужно для работы Vuforia в Unity?", a: ["Google Cloud", "Vuforia License Key", "ARKit Plugin", "SteamVR"], c: 1 },
+    { q: "Какое событие вызывается при изменении состояния маркера?", a: ["onImageFound", "trackedImagesChanged", "updateFrame", "markerDetected"], c: 1 },
+    { q: "Что позволяет делать ARMeshManager?", a: ["Рисовать спрайты", "Строить сетку реальных объектов (стены)", "Удалять фон", "Делать 2D-карты"], c: 1 },
+    { q: "Где хранятся Image Targets в AR Foundation?", a: ["Animation Controller", "Reference Image Library", "Prefab Library", "Physics Material"], c: 1 },
+    { q: "Что произойдет при вызове ARSession.Reset()?", a: ["Закрытие приложения", "Сброс отслеживания и удаление плоскостей", "Скриншот", "Перемещение объекта в 0,0,0"], c: 1 }
+];
+
+let currentIdx = 0;
+let userAnswers = new Array(quizQuestions.length).fill(null);
+
+function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = '';
+
+    quizQuestions.forEach((item, idx) => {
+        const block = document.createElement('div');
+        // Добавляем класс active только текущему вопросу
+        block.className = `question-block ${idx === currentIdx ? 'active' : ''}`;
+        
+        const qTitle = document.createElement('h3');
+        qTitle.style.color = '#1a237e';
+        qTitle.style.marginBottom = '20px';
+        qTitle.innerText = `${idx + 1}. ${item.q}`;
+        block.appendChild(qTitle);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        item.a.forEach((opt, optIdx) => {
+            const optBtn = document.createElement('div');
+            optBtn.className = `option ${userAnswers[idx] === optIdx ? 'selected' : ''}`;
+            optBtn.innerText = opt;
+            optBtn.onclick = () => selectOption(idx, optIdx);
+            optionsDiv.appendChild(optBtn);
+        });
+
+        block.appendChild(optionsDiv);
+        container.appendChild(block);
+    });
+    updateProgress();
+}
+
+function selectOption(qIdx, aIdx) {
+    userAnswers[qIdx] = aIdx;
+    renderQuiz();
+}
+
+function changeQuestion(step) {
+    currentIdx += step;
+    
+    // Блокировка кнопки "Назад" на первом вопросу
+    document.getElementById('prev-btn').disabled = currentIdx === 0;
+    
+    // Переключение между кнопками "Вперед" и "Завершить"
+    if (currentIdx === quizQuestions.length - 1) {
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('finish-btn').style.display = 'block';
+    } else {
+        document.getElementById('next-btn').style.display = 'inline-block';
+        document.getElementById('finish-btn').style.display = 'none';
+    }
+    
+    renderQuiz();
+}
+
+function updateProgress() {
+    const progress = ((currentIdx + 1) / quizQuestions.length) * 100;
+    document.getElementById('progress-fill').style.width = `${progress}%`;
+    document.getElementById('progress-text').innerText = `Вопрос ${currentIdx + 1} из ${quizQuestions.length}`;
+    document.getElementById('progress-percent').innerText = `${Math.round(progress)}%`;
+}
+
+function showResults() {
+    if (userAnswers.includes(null)) {
+        alert("Пожалуйста, ответьте на все вопросы перед завершением!");
+        return;
+    }
+
+    let score = 0;
+    userAnswers.forEach((ans, idx) => {
+        if (ans === quizQuestions[idx].c) score++;
+    });
+
+    // Прячем интерфейс теста
+    document.getElementById('quiz-container').style.display = 'none';
+    document.getElementById('controls').style.display = 'none';
+    document.querySelector('.progress-container').style.display = 'none';
+    
+    // Показываем экран результатов
+    const resultScreen = document.getElementById('result-screen');
+    resultScreen.style.display = 'block';
+    
+    document.getElementById('final-score-val').innerText = `${score}/${quizQuestions.length}`;
+    
+    const msg = document.getElementById('result-message');
+    const desc = document.getElementById('result-desc');
+
+    if (score === quizQuestions.length) {
+        msg.innerText = "Превосходно!";
+        desc.innerText = "Вы продемонстрировали глубокие знания в области AR Foundation и Vuforia. Вы полностью готовы к созданию сложных проектов!";
+    } else if (score >= 10) {
+        msg.innerText = "Хороший результат!";
+        desc.innerText = "Вы уверенно владеете основными инструментами AR. Рекомендуется еще раз заглянуть в документацию по методам Raycast для закрепления.";
+    } else {
+        msg.innerText = "Нужно повторить материал";
+        desc.innerText = "Рекомендуется еще раз пройти практические работы по настройке AR Session и менеджеров плоскостей.";
+    }
+}
+
+// Инициализация первого экрана
+renderQuiz();
+</script>
+
+</body>
+</html>

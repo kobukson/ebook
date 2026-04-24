@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12. Практическая работа. Создание дополненной реальности в Web-AR studio</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">Содержание</div>
+    
+    <div class="sidebar-category">Программирование в C#. Основы ООП</div>
+    <div class="sidebar-links">
+        <a href="1.html">1 Основы ООП. Интерфейс приложения</a>
+        <a href="2.html">2 Обработка событий. Решение задач</a>
+        <a href="3.html">3 Практическая Обработка событий. Решение задач</a>
+        <a href="4.html">4 Решение задач с использованием разветвляющихся алгоритмов</a>
+        <a href="5.html">5 Решение практических задач. Компоненты списков</a>
+        <a href="6.html">6 Проектирование прикладного ПО</a>
+        <a href="7.html">7. Преобразование типов данных. Проектные задачи</a>
+        <a href="8.html">8 Этапы разработки ПО.</a>
+        <a href="9.html">9 Дружественный интерфейс. Разработка проекта</a>
+        <a href="test1.html" class="sidebar-test">Итоговый тест за Раздел 1</a>
+    </div>
+
+    <div class="sidebar-category">Введение в дополненную реальность</div>
+    <div class="sidebar-links">
+        <a href="10.html">10 Введение в виртуальную и дополненную реальность</a>
+        <a href="11.html">11 Онлайн-сервисы для создания дополненной реальности</a>
+        <a href="12.html">12 Практическая работа. Создание дополненной реальности с помощью маркеров в Web-AR studio</a>
+        <a href="test2.html" class="sidebar-test">Итоговый тест за Раздел 2</a>
+    </div>
+
+    <div class="sidebar-category">Создание дополненной реальности в Unity</div>
+    <div class="sidebar-links">
+        <a href="13.html">13 Введение в программирование в Unity</a>
+        <a href="14.html">14 Дополненная реальность с помощью маркеров</a>
+        <a href="15.html">15 Дополненная реальность с помощью маркеров</a>
+        <a href="16.html">16 Дополненная реальность с помощью маркеров. Практическая работа</a>
+        <a href="17.html">17 Основы и жизненный цикл AR</a>
+        <a href="18.html">18 Мировые координаты и привязка объектов</a>
+        <a href="19.html">19 Плоскости и обнаружение поверхностей</a>
+        <a href="20.html">20 AR Plane</a>
+        <a href="21.html">21 Интерактив и физическое взаимодействие</a>
+        <a href="22.html">22 Работа с изображениями и объектами (Маркеры)</a>
+        <a href="23.html">23 Продвинутая геометрия: Лица и Меши</a>
+        <a href="24.html">24 AR Face. Практическая работа</a>
+        <a href="25.html">25 Разработка проекта</a>
+        <a href="test3.html" class="sidebar-test">Итоговый тест за Раздел 3</a>
+    </div>
+
+    <a href="index.html" class="btn-home-white">На главную</a>
+</div>
+
+<div class="container">
+  <h1>Практическая работа. Создание дополненной реальности в Web-AR studio</h1>
+  
+  <div class="card">
+    <h2>Общие сведения</h2>
+    <p>Цель работы: Освоить платформу Web-AR для создания интерактивных сцен, активируемых при распознавании плоских изображений (маркеров).</p>
+    <div class="info-box">
+      <strong>Параметры файлов:</strong> Маркер (триггер) должен иметь формат JPG/PNG и весить не более 3 МБ. 3D-модели ограничены лимитом в 10 МБ.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ход выполнения работы</h2>
+    <div class="step-container" id="gallery">
+      </div>
+  </div>
+
+  <div class="card">
+    <h2>Проверка знаний</h2>
+    <div id="quiz-box" class="quiz-box">
+      <div id="question-text" class="question-text">Загрузка вопроса...</div>
+      <div id="options-container" class="options-container"></div>
+      <div id="feedback" class="feedback"></div>
+      <button id="next-btn" class="next-btn" onclick="nextQuestion()">Следующий вопрос →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Справочник функций</h2>
+    <div class="accordion-header" onclick="toggleAcc(this)">Интерактивные элементы кнопок ▼</div>
+    <div class="accordion-content">
+      <table>
+        <tr><td><b>Ссылка:</b></td><td>Переход на внешний веб-ресурс.</td></tr>
+        <tr><td><b>Телефон:</b></td><td>Мгновенный вызов указанного номера.</td></tr>
+        <tr><td><b>Почта:</b></td><td>Открытие почтового клиента с предзаполненным адресом.</td></tr>
+        <tr><td><b>Файл:</b></td><td>Загрузка PDF или другого документа на устройство пользователя.</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const stepsData = [
+    { desc: "Инициализация проекта: нажмите кнопку «Добавить проект» на главной панели управления.", imgs: [1] },
+    { desc: "Выбор технологии: активируйте режим «Распознавание фото» для создания маркерного AR.", imgs: [2] },
+    { desc: "Определение механики: выберите способ взаимодействия пользователя с AR-контентом.", imgs: [3] },
+    { desc: "Тип размещения: укажите, как контент будет привязан к поверхности или маркеру.", imgs: [4] },
+    { desc: "Подтверждение: нажмите «Создать AR» для перехода в конструктор сцены.", imgs: [5] },
+    { desc: "Работа со слоями: создайте «Пустой объект» для последующего наполнения контентом.", imgs: [6] },
+    { desc: "Настройка триггера: нажмите «Загрузить триггер» для выбора изображения-маркера.", imgs: [7] },
+    { desc: "Загрузка изображения: выберите файл (до 3 МБ). Чем больше деталей на фото, тем лучше стабильность.", imgs: [8] },
+    { desc: "Анализ маркера: после проверки системой нажмите «Использовать данное фото».", imgs: [9] },
+    { desc: "Добавление медиа: выберите значок «Видео» в библиотеке элементов.", imgs: [10] },
+    { desc: "Импорт видеоконтента: загрузите файл (учитывайте лимит 10 МБ в бесплатном тарифе).", imgs: [11, 12] },
+    { desc: "Размещение: подтвердите выбор кнопкой «Использовать данное видео».", imgs: [13] },
+    { desc: "Трансформация: с помощью экранных манипуляторов настройте масштаб и позицию видео над маркером.", imgs: [14, 15] },
+    { desc: "Параметры воспроизведения: настройте зацикливание или автозапуск видео в панели свойств.", imgs: [16] },
+    { desc: "Визуальные эффекты: настройте анимацию появления объекта при распознавании маркера.", imgs: [17] },
+    { desc: "Интерактивность: добавьте кнопки действия (ссылки, контакты) в настройках элемента.", imgs: [18] },
+    { desc: "Аннотации: добавьте текстовые блоки для пояснения дополненной реальности.", imgs: [19, 20] },
+    { desc: "Финализация: опубликуйте проект для получения ссылки или QR-кода.", imgs: [21, 22] },
+    { desc: "Тестирование: отсканируйте маркер камерой смартфона для проверки работоспособности.", imgs: [23] },
+    { desc: "Расширение: при необходимости добавьте новую сцену для создания многостраничного AR.", imgs: [24] },
+    { desc: "Управление структурой: выберите подходящий шаблон или вариант сцены в меню.", imgs: [25, 26, 27] }
+  ];
+
+  const gallery = document.getElementById('gallery');
+  stepsData.forEach((item, index) => {
+    const stepDiv = document.createElement('div');
+    stepDiv.className = 'step';
+    stepDiv.innerHTML = `<span class="step-number">Шаг №${index + 1}</span><p class="step-desc">${item.desc}</p>`;
+    
+    const imgGroup = document.createElement('div');
+    imgGroup.className = 'img-group';
+    
+    item.imgs.forEach(imgNum => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'img-wrapper';
+      wrapper.innerHTML = `
+        <img src="images/lesson12/${imgNum}.png" class="step-img" onerror="this.src='https://via.placeholder.com/350x200?text=Скриншот+${imgNum}'">
+        <span class="img-caption">Интерфейс: действие ${imgNum}</span>
+      `;
+      imgGroup.appendChild(wrapper);
+    });
+    stepDiv.appendChild(imgGroup);
+    gallery.appendChild(stepDiv);
+  });
+
+  // Логика квиза
+  const quizData = [
+    { q: "Какой максимальный размер изображения-триггера?", o: ["1 МБ", "3 МБ", "10 МБ"], c: 1, h: "Для оптимальной скорости загрузки лимит установлен на 3 МБ." },
+    { q: "Какое свойство кнопки позволяет скачать документ?", o: ["Ссылка", "Файл", "Переход на сцену"], c: 1, h: "Функция 'Файл' вкладывает документ непосредственно в AR-проект." }
+  ];
+
+  let currentQ = 0;
+  function showQuestion() {
+    const q = quizData[currentQ];
+    document.getElementById('question-text').innerText = q.q;
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+    q.o.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option'; btn.innerText = opt;
+      btn.onclick = () => {
+        if (i === q.c) { btn.classList.add('correct'); } else { btn.classList.add('wrong'); }
+        document.getElementById('feedback').innerHTML = `<b>Разбор:</b> ${q.h}`;
+        document.getElementById('feedback').style.display = 'block';
+        if (currentQ < quizData.length - 1) document.getElementById('next-btn').style.display = 'block';
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  function nextQuestion() {
+    currentQ++;
+    document.getElementById('feedback').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+    showQuestion();
+  }
+
+  function toggleAcc(el) {
+    const content = el.nextElementSibling;
+    content.style.display = content.style.display === 'block' ? 'none' : 'block';
+  }
+  
+  showQuestion();
+</script>
+
+</body>
+</html>

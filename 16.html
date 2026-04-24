@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15. Практическая работа: Настройка AR Foundation и Image Tracking Video</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">Содержание</div>
+    
+    <div class="sidebar-category">Программирование в C#. Основы ООП</div>
+    <div class="sidebar-links">
+        <a href="1.html">1 Основы ООП. Интерфейс приложения</a>
+        <a href="2.html">2 Обработка событий. Решение задач</a>
+        <a href="3.html">3 Практическая Обработка событий. Решение задач</a>
+        <a href="4.html">4 Решение задач с использованием разветвляющихся алгоритмов</a>
+        <a href="5.html">5 Решение практических задач. Компоненты списков</a>
+        <a href="6.html">6 Проектирование прикладного ПО</a>
+        <a href="7.html">7. Преобразование типов данных. Проектные задачи</a>
+        <a href="8.html">8 Этапы разработки ПО.</a>
+        <a href="9.html">9 Дружественный интерфейс. Разработка проекта</a>
+        <a href="test1.html" class="sidebar-test">Итоговый тест за Раздел 1</a>
+    </div>
+
+    <div class="sidebar-category">Введение в дополненную реальность</div>
+    <div class="sidebar-links">
+        <a href="10.html">10 Введение в виртуальную и дополненную реальность</a>
+        <a href="11.html">11 Онлайн-сервисы для создания дополненной реальности</a>
+        <a href="12.html">12 Практическая работа. Создание дополненной реальности с помощью маркеров в Web-AR studio</a>
+        <a href="test2.html" class="sidebar-test">Итоговый тест за Раздел 2</a>
+    </div>
+
+    <div class="sidebar-category">Создание дополненной реальности в Unity</div>
+    <div class="sidebar-links">
+        <a href="13.html">13 Введение в программирование в Unity</a>
+        <a href="14.html">14 Дополненная реальность с помощью маркеров</a>
+        <a href="15.html">15 Дополненная реальность с помощью маркеров</a>
+        <a href="16.html">16 Дополненная реальность с помощью маркеров. Практическая работа</a>
+        <a href="17.html">17 Основы и жизненный цикл AR</a>
+        <a href="18.html">18 Мировые координаты и привязка объектов</a>
+        <a href="19.html">19 Плоскости и обнаружение поверхностей</a>
+        <a href="20.html">20 AR Plane</a>
+        <a href="21.html">21 Интерактив и физическое взаимодействие</a>
+        <a href="22.html">22 Работа с изображениями и объектами (Маркеры)</a>
+        <a href="23.html">23 Продвинутая геометрия: Лица и Меши</a>
+        <a href="24.html">24 AR Face. Практическая работа</a>
+        <a href="25.html">25 Разработка проекта</a>
+        <a href="test3.html" class="sidebar-test">Итоговый тест за Раздел 3</a>
+    </div>
+
+    <a href="index.html" class="btn-home-white">На главную</a>
+</div>
+
+<div class="container">
+  <h1>Практическая работа: Настройка AR Foundation и Image Tracking Video</h1>
+  
+  <div class="card">
+    <h2>Общие сведения</h2>
+    <p>В данной работе мы настроим среду Unity для работы с дополненной реальностью и создадим проект, который воспроизводит видео при распознавании изображения-маркера.</p>
+    <div class="info-box">
+      <strong>Требование:</strong> Убедитесь, что у вас установлены модули поддержки Android или iOS в Unity Hub.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ход выполнения работы</h2>
+    <div class="step-container" id="gallery">
+      </div>
+  </div>
+
+  <div class="card">
+    <h2>Контроль знаний</h2>
+    <div class="accordion-header" onclick="toggleAcc(this)"><span class="task-label">Задание</span> Самостоятельная работа ▼</div>
+    <div class="accordion-content">
+      <p><b>Задание:</b> Измените размеры объекта VideoPlayer так, чтобы видео точно перекрывало ваш физический маркер. Настройте компонент Video Player так, чтобы звук воспроизводился только при наличии аудио-дорожки в файле.</p>
+      <hr>
+      <p><b>Вопрос:</b> Почему для AR-проектов на Android необходимо удалять графический API Vulkan в настройках Player Settings?</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const stepsData = [
+    { desc: "Создаем новый проект в Unity Hub.", imgs: [1] },
+    { desc: "В меню Window – Package Manager выбираем Unity Registry, находим AR Foundation. Для системы Android устанавливаем ARCore XR Plugin, для iOS – ARKit XR Plugin.", imgs: [2] },
+    { desc: "В окне Hierarchy нажимаем правую кнопку мыши, выбираем XR – AR Session.", imgs: [3] },
+    { desc: "Там же выбираем AR Session Origin. Удаляем Main Camera. В меню File – Build Settings на вкладке Android нажимаем Switch Platform.", imgs: [4] },
+    { desc: "Нажимаем Player Settings. Вносим данные в поля Company Name, Product Name и Version.", imgs: [5] },
+    { desc: "Снимаем галочку с Auto Graphics API.", imgs: [6] },
+    { desc: "Выбираем Vulkan в списке и нажимаем на «минус», чтобы удалить его.", imgs: [7] },
+    { desc: "В поле Minimum API Level выбираем Android 8.0 ‘Oreo’ (API level 26).", imgs: [8] },
+    { desc: "Переходим на вкладку XR Plug-in Management и ставим галочку на ARCore.", imgs: [9] },
+    { desc: "В объект AR Session Origin добавляем компонент AR Tracked Image Manager.", imgs: [10] },
+    { desc: "В папку Assets переносим ваше изображение-маркер и видеофайл.", imgs: [11] },
+    { desc: "Нажимаем ПКМ в Assets: Create – XR – Reference Image Library. Нажимаем Add Image и переносим туда изображение.", imgs: [12] },
+    { desc: "Ставим галочку на Specify Size и вводим реальный физический размер маркера.", imgs: [13] },
+    { desc: "В AR Session Origin (компонент AR Tracked Image) в поле Serialized Library переносим созданную Reference Image Library.", imgs: [14] },
+    { desc: "В панели Hierarchy создаем 3D объект – Куб. Даем название VideoPlayer и задаем размеры.", imgs: [15] },
+    { desc: "Перетаскиваем видео прямо на куб на сцене. В инспекторе куба появится компонент Video Player.", imgs: [16] },
+    { desc: "Из панели Hierarchy переносим куб обратно в панель Assets (создаем префаб) и удаляем его из Hierarchy.", imgs: [17] },
+    { desc: "В AR Session Origin в поле Tracked Image Prefab переносим наш созданный префаб VideoPlayer.", imgs: [18] }
+  ];
+
+  const gallery = document.getElementById('gallery');
+  const basePath = "images/lesson13/";
+
+  stepsData.forEach((item, index) => {
+    const stepDiv = document.createElement('div');
+    stepDiv.className = 'step';
+    
+    const textDiv = document.createElement('div');
+    textDiv.className = 'step-text';
+    textDiv.innerHTML = `<span class="step-number">Этап №${index + 1}</span><p class="step-desc">${item.desc}</p>`;
+    
+    const imgGroup = document.createElement('div');
+    imgGroup.className = 'img-group';
+    
+    item.imgs.forEach(imgNum => {
+      const img = document.createElement('img');
+      img.src = `${basePath}${imgNum}.png`;
+      img.alt = `Шаг ${imgNum}`;
+      img.className = 'step-img';
+      img.onerror = function() {
+        this.src = `https://via.placeholder.com/600x300?text=Скриншот+Unity+${imgNum}`;
+      };
+      imgGroup.appendChild(img);
+    });
+
+    stepDiv.appendChild(textDiv);
+    stepDiv.appendChild(imgGroup);
+    gallery.appendChild(stepDiv);
+  });
+
+  function toggleAcc(el) {
+    const content = el.nextElementSibling;
+    content.style.display = content.style.display === 'block' ? 'none' : 'block';
+  }
+</script>
+
+</body>
+</html>

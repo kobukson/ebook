@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Содержание курса: C# и AR Development</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 30px 40px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+    header img {
+      height: 80px;
+      width: auto;
+      border-radius: 8px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    header p {
+      margin: 5px 0 0;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+    main {
+      padding: 40px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .section {
+      background: white;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      overflow: hidden;
+      border: 1px solid #e0e6ed;
+    }
+    summary {
+      padding: 20px 25px;
+      font-size: 20px;
+      font-weight: bold;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+      transition: background 0.3s;
+    }
+    summary:hover {
+      background: #f8f9fa;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::after {
+      content: '▶';
+      font-size: 14px;
+      color: #2a5298;
+      transition: transform 0.3s;
+    }
+    details[open] summary::after {
+      transform: rotate(90deg);
+    }
+    .lesson-list {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      border-top: 1px solid #eee;
+    }
+    .lesson-item {
+      padding: 15px 25px;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.2s;
+    }
+    .lesson-item:last-child {
+      border-bottom: none;
+    }
+    .lesson-item:hover {
+      background: #f1f5ff;
+    }
+    .lesson-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .lesson-number {
+      background: #2a5298;
+      color: white;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .lesson-number.test-icon {
+      background: #ff9800; 
+    }
+    .lesson-number.teacher-icon {
+      background: #607d8b;
+    }
+    .lesson-title {
+      font-size: 16px;
+      color: #333;
+      text-decoration: none;
+    }
+    .btn-link {
+      text-decoration: none;
+      color: #1e88e5;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 6px 12px;
+      border: 1px solid #1e88e5;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .btn-link:hover {
+      background: #1e88e5;
+      color: white;
+    }
+    .badge-practice {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-left: 10px;
+    }
+    .teacher-section {
+      margin-top: 40px;
+      border: 2px dashed #cfd8dc;
+      background: #fcfdfe;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="images/logo.png" alt="Логотип курса">
+  <div>
+    <h1>AR-мастер: От первой строки кода до дополненной реальности</h1>
+    <p>Электронное учебное пособие: от основ C# до продвинутой дополненной реальности</p>
+  </div>
+</header>
+
+<main>
+  
+  <details class="section" open>
+    <summary>Программирование в C#. Основы ООП</summary>
+    <div class="lesson-list">
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">1</span>
+          <a href="1.html" target="_blank" class="lesson-title">Основы ООП. Интерфейс приложения</a>
+        </div>
+        <a href="1.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">2</span>
+          <a href="2.html" target="_blank" class="lesson-title">Обработка событий. Решение задач</a>
+        </div>
+        <a href="2.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">3</span>
+          <a href="3.html" target="_blank" class="lesson-title">Практическая Обработка событий. Решение задач</a>
+          <span class="badge-practice">Практика</span>
+        </div>
+        <a href="3.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">4</span>
+          <a href="4.html" target="_blank" class="lesson-title">Решение задач с использованием разветвляющихся алгоритмов</a>
+        </div>
+        <a href="4.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">5</span>
+          <a href="5.html" target="_blank" class="lesson-title">Решение практических задач. Компоненты списков</a>
+        </div>
+        <a href="5.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">6</span>
+          <a href="6.html" target="_blank" class="lesson-title">Проектирование прикладного ПО</a>
+        </div>
+        <a href="6.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">7</span>
+          <a href="7.html" target="_blank" class="lesson-title">Преобразование типов данных. Проектные задачи</a>
+        </div>
+        <a href="7.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">8</span>
+          <a href="8.html" target="_blank" class="lesson-title">Этапы разработки ПО.</a>
+        </div>
+        <a href="8.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">9</span>
+          <a href="9.html" target="_blank" class="lesson-title">Дружественный интерфейс. Разработка проекта</a>
+        </div>
+        <a href="9.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item" style="background: #fff9f0;">
+        <div class="lesson-info">
+          <span class="lesson-number test-icon">✓</span>
+          <a href="test1.html" target="_blank" class="lesson-title"><strong>Итоговый тест за Раздел 1</strong></a>
+        </div>
+        <a href="test1.html" target="_blank" class="btn-link">Пройти</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary>Введение в дополненную реальность</summary>
+    <div class="lesson-list">
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">10</span>
+          <a href="10.html" target="_blank" class="lesson-title">Введение в виртуальную и дополненную реальность</a>
+        </div>
+        <a href="10.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">11</span>
+          <a href="11.html" target="_blank" class="lesson-title">Онлайн-сервисы для создания дополненной реальности</a>
+        </div>
+        <a href="11.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">12</span>
+          <a href="12.html" target="_blank" class="lesson-title">Практическая работа. Создание дополненной реальности с помощью маркеров в Web-AR studio</a>
+          <span class="badge-practice">Практика</span>
+        </div>
+        <a href="12.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item" style="background: #fff9f0;">
+        <div class="lesson-info">
+          <span class="lesson-number test-icon">✓</span>
+          <a href="test2.html" target="_blank" class="lesson-title"><strong>Итоговый тест за Раздел 2</strong></a>
+        </div>
+        <a href="test2.html" target="_blank" class="btn-link">Пройти</a>
+      </div>
+    </div>
+  </details>
+
+  <details class="section">
+    <summary>Создание дополненной реальности в Unity</summary>
+    <div class="lesson-list">
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">13</span>
+          <a href="13.html" target="_blank" class="lesson-title">Введение в программирование в Unity</a>
+        </div>
+        <a href="13.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">14</span>
+          <a href="14.html" target="_blank" class="lesson-title">Дополненная реальность с помощью маркеров</a>
+        </div>
+        <a href="14.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">15</span>
+          <a href="15.html" target="_blank" class="lesson-title">Дополненная реальность с помощью маркеров. Практическая работа</a>
+          <span class="badge-practice">Практика</span>
+        </div>
+        <a href="15.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">16</span>
+          <a href="16.html" target="_blank" class="lesson-title">Дополненная реальность с помощью маркеров. Практическая работа</a>
+          <span class="badge-practice">Практика</span>
+        </div>
+        <a href="16.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">17</span>
+          <a href="17.html" target="_blank" class="lesson-title">Основы и жизненный цикл AR</a>
+        </div>
+        <a href="17.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">18</span>
+          <a href="18.html" target="_blank" class="lesson-title">Мировые координаты и привязка объектов</a>
+        </div>
+        <a href="18.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">19</span>
+          <a href="19.html" target="_blank" class="lesson-title">Плоскости и обнаружение поверхностей</a>
+        </div>
+        <a href="19.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">20</span>
+          <a href="20.html" target="_blank" class="lesson-title">AR Plane</a>
+        </div>
+        <a href="20.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">21</span>
+          <a href="21.html" target="_blank" class="lesson-title">Интерактив и физическое взаимодействие</a>
+        </div>
+        <a href="21.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">22</span>
+          <a href="22.html" target="_blank" class="lesson-title">Работа с изображениями и объектами (Маркеры)</a>
+        </div>
+        <a href="22.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">23</span>
+          <a href="23.html" target="_blank" class="lesson-title">Продвинутая геометрия: Лица и Меши</a>
+        </div>
+        <a href="23.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">24</span>
+          <a href="24.html" target="_blank" class="lesson-title">AR Face. Практическая работа</a>
+          <span class="badge-practice">Практика</span>
+        </div>
+        <a href="24.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item">
+        <div class="lesson-info">
+          <span class="lesson-number">25</span>
+          <a href="25.html" target="_blank" class="lesson-title">Разработка проекта</a>
+        </div>
+        <a href="25.html" target="_blank" class="btn-link">Открыть</a>
+      </div>
+      <div class="lesson-item" style="background: #fff9f0;">
+        <div class="lesson-info">
+          <span class="lesson-number test-icon">✓</span>
+          <a href="test3.html" target="_blank" class="lesson-title"><strong>Итоговый тест за Раздел 3</strong></a>
+        </div>
+        <a href="test3.html" target="_blank" class="btn-link">Пройти</a>
+      </div>
+    </div>
+  </details>
+
+  <div class="section teacher-section">
+    <div class="lesson-item">
+      <div class="lesson-info">
+        <span class="lesson-number teacher-icon">📁</span>
+        <a href="https://docs.google.com/your-link-here" target="_blank" class="lesson-title"><strong>Материал для учителя</strong></a>
+      </div>
+      <a href="https://docs.google.com/document/d/1laeo5dfIYqRlkPTiuEVralftAY5KohO0/edit?usp=sharing&ouid=102844923877397202653&rtpof=true&sd=true" target="_blank" class="btn-link">Открыть Google Документ</a>
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>

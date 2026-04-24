@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18. Мировые координаты и привязка объектов в AR</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">Содержание</div>
+    
+    <div class="sidebar-category">Программирование в C#. Основы ООП</div>
+    <div class="sidebar-links">
+        <a href="1.html">1 Основы ООП. Интерфейс приложения</a>
+        <a href="2.html">2 Обработка событий. Решение задач</a>
+        <a href="3.html">3 Практическая Обработка событий. Решение задач</a>
+        <a href="4.html">4 Решение задач с использованием разветвляющихся алгоритмов</a>
+        <a href="5.html">5 Решение практических задач. Компоненты списков</a>
+        <a href="6.html">6 Проектирование прикладного ПО</a>
+        <a href="7.html">7. Преобразование типов данных. Проектные задачи</a>
+        <a href="8.html">8 Этапы разработки ПО.</a>
+        <a href="9.html">9 Дружественный интерфейс. Разработка проекта</a>
+        <a href="test1.html" class="sidebar-test">Итоговый тест за Раздел 1</a>
+    </div>
+
+    <div class="sidebar-category">Введение в дополненную реальность</div>
+    <div class="sidebar-links">
+        <a href="10.html">10 Введение в виртуальную и дополненную реальность</a>
+        <a href="11.html">11 Онлайн-сервисы для создания дополненной реальности</a>
+        <a href="12.html">12 Практическая работа. Создание дополненной реальности с помощью маркеров в Web-AR studio</a>
+        <a href="test2.html" class="sidebar-test">Итоговый тест за Раздел 2</a>
+    </div>
+
+    <div class="sidebar-category">Создание дополненной реальности в Unity</div>
+    <div class="sidebar-links">
+        <a href="13.html">13 Введение в программирование в Unity</a>
+        <a href="14.html">14 Дополненная реальность с помощью маркеров</a>
+        <a href="15.html">15 Дополненная реальность с помощью маркеров</a>
+        <a href="16.html">16 Дополненная реальность с помощью маркеров. Практическая работа</a>
+        <a href="17.html">17 Основы и жизненный цикл AR</a>
+        <a href="18.html">18 Мировые координаты и привязка объектов</a>
+        <a href="19.html">19 Плоскости и обнаружение поверхностей</a>
+        <a href="20.html">20 AR Plane</a>
+        <a href="21.html">21 Интерактив и физическое взаимодействие</a>
+        <a href="22.html">22 Работа с изображениями и объектами (Маркеры)</a>
+        <a href="23.html">23 Продвинутая геометрия: Лица и Меши</a>
+        <a href="24.html">24 AR Face. Практическая работа</a>
+        <a href="25.html">25 Разработка проекта</a>
+        <a href="test3.html" class="sidebar-test">Итоговый тест за Раздел 3</a>
+    </div>
+
+    <a href="index.html" class="btn-home-white">На главную</a>
+</div>
+
+<div class="container">
+  <h1>Мировые координаты и привязка объектов</h1>
+  <span class="subtitle">Изучение ARSessionOrigin, ARAnchor и ARReferencePoint</span>
+
+  <div class="card">
+    <h2>1. ARSessionOrigin: Центр AR-вселенной</h2>
+    <p>В AR мир постоянно меняется. <code>ARSessionOrigin</code> — это компонент, который связывает координаты Unity с координатами реального пространства.</p>
+    
+    
+
+    <div class="theory-block">
+      <h3>Ключевые функции ARSessionOrigin:</h3>
+      <ul>
+        <li><b>Трансформация координат:</b> Перевод реальных метров в единицы Unity.</li>
+        <li><b>Управление камерой:</b> Синхронизация движения телефона и AR Camera.</li>
+        <li><b>Метод <code>MakeContentAppearAt</code>:</b> Привязка всей виртуальной сцены к одной реальной точке.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. ARAnchor: Якоря стабильности</h2>
+    <p>Чтобы объекты не «плавали» при уточнении карты мира (SLAM), используются якоря.</p>
+    
+    <table>
+      <tr><th>Класс / Компонент</th><th>Описание</th></tr>
+      <tr><td><code>ARAnchorManager</code></td><td>Создает и обновляет якоря в сцене.</td></tr>
+      <tr><td><code>AddAnchor()</code></td><td>Метод для фиксации объекта в конкретной точке пространства.</td></tr>
+      <tr><td><code>ARReferencePoint</code></td><td>Устаревшее название ARAnchor в старых версиях SDK.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. Практические задания</h2>
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="task-label">Уровень А</span> Задание №1. Логика координат</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <p>Пользователь жалуется, что при обходе вокруг объекта тот смещается на несколько сантиметров. Какой компонент нужно добавить объекту, чтобы он «закрепился» за точкой на полу?</p>
+          <p><i>Ответ: __________________________________________________</i></p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="task-label">Уровень B</span> Задание №2. Анализ методов</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <p>Вам нужно, чтобы при старте приложения вся комната заполнилась лесом, а центр леса был именно там, куда смотрит пользователь. Какой метод <code>ARSessionOrigin</code> вы используете для этого?</p>
+          <p><i>Ответ: __________________________________________________</i></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="card">
+  <h2>4. Квиз: Проверь себя</h2>
+  
+  <div id="quiz-box" class="quiz-box">
+    <span id="question-text" class="question-text" style="display: block; margin-bottom: 15px;"></span>
+    
+    <div id="options-container" class="options-container"></div>
+    
+    <div id="feedback" class="feedback"></div>
+    
+    <div style="margin-top: 20px;">
+      <button id="next-btn" class="next-btn" onclick="nextQuestion()">Далее</button>
+    </div>
+  </div>
+
+  <div id="result-box" style="display:none; text-align:center;">
+      <h3 style="color: #1e88e5; font-size: 24px;">Тест пройден!</h3>
+      <p id="final-score" style="font-size: 1.5em; font-weight: bold; margin: 20px 0; color: #1a237e;"></p>
+      <button class="next-btn" style="display:inline-block;" onclick="location.reload()">Начать заново</button>
+  </div>
+</div>
+
+  <div class="tip-box">
+    <strong>⚠️ Помните:</strong> Якоря требуют вычислительных ресурсов. Используйте один общий якорь для группы мелких предметов (например, сервиз на столе).
+  </div>
+
+  <div class="homework-card">
+    <h2>Домашнее задание</h2>
+    <p>1. Реализуйте схему взаимодействия компонентов: как данные от <code>ARSession</code> попадают в <code>ARSessionOrigin</code>.</p>
+    <p>2. Мини-проект: Опишите, какие якоря вы бы использовали для создания AR-квеста в школьном коридоре.</p>
+  </div>
+
+  <div class="reflection-card">
+    <h2>Рефлексия</h2>
+    <p><b>Билет на выход:</b> Напишите разницу между обычным <code>Transform</code> и <code>ARAnchor</code> одним предложением.</p>
+  </div>
+
+</div>
+
+<script>
+  const questions = [
+    {
+      q: "Какую задачу решает ARSessionOrigin?",
+      o: ["Рисует текстуры", "Связывает метры реальности с координатами Unity", "Удаляет лишние объекты"],
+      c: 1,
+      h: "ARSessionOrigin — это базис, который сопоставляет масштаб реального мира с виртуальным."
+    },
+    {
+      q: "Зачем объекту нужен ARAnchor?",
+      o: ["Для изменения цвета", "Чтобы объект не сползал при уточнении карты мира", "Для ускорения загрузки"],
+      c: 1,
+      h: "Якорь гарантирует, что объект останется привязанным к физической точке, даже если координаты Unity сместятся."
+    },
+    {
+      q: "Как раньше назывался компонент ARAnchor?",
+      o: ["ARPoint", "ARReferencePoint", "ARNode"],
+      c: 1,
+      h: "В ранних версиях AR Foundation использовалось название ARReferencePoint."
+    }
+  ];
+
+  let currentQ = 0; let score = 0;
+
+  function showQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('question-text').innerText = q.q;
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+    q.o.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option'; btn.innerText = opt;
+      btn.onclick = () => {
+        const btns = document.querySelectorAll('.quiz-option');
+        btns.forEach(b => b.style.pointerEvents = 'none');
+        if(i === q.c) { btn.classList.add('correct'); score++; } 
+        else { btn.classList.add('wrong'); btns[q.c].classList.add('correct'); }
+        document.getElementById('feedback').innerHTML = `<b>Разбор:</b> ${q.h}`;
+        document.getElementById('feedback').style.display = 'block';
+        document.getElementById('next-btn').style.display = 'block';
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  function nextQuestion() {
+    currentQ++;
+    document.getElementById('feedback').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+    if(currentQ < questions.length) showQuestion();
+    else {
+      document.getElementById('quiz-box').style.display = 'none';
+      document.getElementById('result-box').style.display = 'block';
+      document.getElementById('final-score').innerText = `Верно ответов: ${score} из ${questions.length}`;
+    }
+  }
+
+  document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const content = header.nextElementSibling;
+      const isOpen = content.style.display === 'block';
+      document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+      content.style.display = isOpen ? 'none' : 'block';
+    });
+  });
+
+  showQuestion();
+</script>
+
+</body>
+</html>

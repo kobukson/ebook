@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1. Основы ООП и интерфейс приложения</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">Содержание</div>
+    
+    <div class="sidebar-category">Программирование в C#. Основы ООП</div>
+    <div class="sidebar-links">
+        <a href="1.html">1 Основы ООП. Интерфейс приложения</a>
+        <a href="2.html">2 Обработка событий. Решение задач</a>
+        <a href="3.html">3 Практическая Обработка событий. Решение задач</a>
+        <a href="4.html">4 Решение задач с использованием разветвляющихся алгоритмов</a>
+        <a href="5.html">5 Решение практических задач. Компоненты списков</a>
+        <a href="6.html">6 Проектирование прикладного ПО</a>
+        <a href="7.html">7. Преобразование типов данных. Проектные задачи</a>
+        <a href="8.html">8 Этапы разработки ПО.</a>
+        <a href="9.html">9 Дружественный интерфейс. Разработка проекта</a>
+        <a href="test1.html" class="sidebar-test">Итоговый тест за Раздел 1</a>
+    </div>
+
+    <div class="sidebar-category">Введение в дополненную реальность</div>
+    <div class="sidebar-links">
+        <a href="10.html">10 Введение в виртуальную и дополненную реальность</a>
+        <a href="11.html">11 Онлайн-сервисы для создания дополненной реальности</a>
+        <a href="12.html">12 Практическая работа. Создание дополненной реальности с помощью маркеров в Web-AR studio</a>
+        <a href="test2.html" class="sidebar-test">Итоговый тест за Раздел 2</a>
+    </div>
+
+    <div class="sidebar-category">Создание дополненной реальности в Unity</div>
+    <div class="sidebar-links">
+        <a href="13.html">13 Введение в программирование в Unity</a>
+        <a href="14.html">14 Дополненная реальность с помощью маркеров</a>
+        <a href="15.html">15 Дополненная реальность с помощью маркеров</a>
+        <a href="16.html">16 Дополненная реальность с помощью маркеров. Практическая работа</a>
+        <a href="17.html">17 Основы и жизненный цикл AR</a>
+        <a href="18.html">18 Мировые координаты и привязка объектов</a>
+        <a href="19.html">19 Плоскости и обнаружение поверхностей</a>
+        <a href="20.html">20 AR Plane</a>
+        <a href="21.html">21 Интерактив и физическое взаимодействие</a>
+        <a href="22.html">22 Работа с изображениями и объектами (Маркеры)</a>
+        <a href="23.html">23 Продвинутая геометрия: Лица и Меши</a>
+        <a href="24.html">24 AR Face. Практическая работа</a>
+        <a href="25.html">25 Разработка проекта</a>
+        <a href="test3.html" class="sidebar-test">Итоговый тест за Раздел 3</a>
+    </div>
+
+    <a href="index.html" class="btn-home-white">На главную</a>
+</div>
+
+<div class="container">
+  <h1>Основы ООП. Интерфейс приложения</h1>
+  <span class="subtitle">Введение в разработку на языке C#</span>
+
+  <div class="card">
+    <h2>1. Понятия объектно-ориентированного программирования</h2>
+    <p>ООП основано на использовании <b>объектов</b>. В отличие от процедурного подхода, здесь мы работаем с предметами, которые имеют свои характеристики и поведение.</p>
+    
+    <table>
+      <tr><th>Термин</th><th>Определение</th></tr>
+      <tr><td><b>Объект</b></td><td>Предмет, обладающий свойствами и методами (например, кнопка или форма).</td></tr>
+      <tr><td><b>Класс</b></td><td>«Шаблон» или чертеж, по которому создаются объекты.</td></tr>
+      <tr><td><b>Свойство</b></td><td>Характеристика объекта (цвет, размер, текст).</td></tr>
+      <tr><td><b>Метод</b></td><td>Действие, которое может совершить объект (очистить, скрыть, показать).</td></tr>
+      <tr><td><b>Событие</b></td><td>Действие, на которое объект может среагировать (щелчок мыши, нажатие клавиши).</td></tr>
+    </table>
+    
+    <div class="quote">
+        <b>Аналогия:</b> Посмотрите на флаг нашей страны. Цвет и размер — это <b>свойства</b>. Сам флаг — это <b>объект</b>.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Среда разработки SharpDevelop</h2>
+    <div class="flex-container">
+      <div class="flex-text">
+        <p>Для создания приложений мы используем графический дизайнер. Основные элементы интерфейса:</p>
+        <ul>
+            <li><b>Вкладка Design:</b> Визуальное проектирование формы.</li>
+            <li><b>Вкладка Tools (Панель инструментов):</b> Набор компонентов (Button, Label, TextBox).</li>
+            <li><b>Окно Properties (Свойства):</b> Настройка параметров выбранного объекта.</li>
+            <li><b>Вкладка Events (События):</b> Список действий, на которые реагирует объект.</li>
+        </ul>
+      </div>
+      <div class="flex-image-container">
+        <img src="images/lesson1/1.png" alt="Среда разработки SharpDevelop" class="flex-image">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Работа со свойствами и методами</h2>
+    <p>Свойства можно менять как в окне свойств, так и через программный код:</p>
+    <code>Объект.Свойство = Значение;</code>
+    <p style="margin-top:10px;">Пример использования метода:</p>
+    <code>textBox1.Clear(); // Очистка текстового поля</code>
+  </div>
+
+  <div class="card">
+    <h2>Практические задания</h2>
+    
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="task-label">Проект</span> Задание №1. Проект "Mening Kazakstanym"</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <p><b>Цель:</b> Настроить базовый интерфейс приложения.</p>
+          <ol>
+            <li>Создайте новый проект в SharpDevelop.</li>
+            <li>Измените заголовок формы (свойство <code>Text</code>) на "Mening Kazakstanym".</li>
+            <li>Установите свойство <code>BackColor</code> на небесно-голубой цвет.</li>
+            <li>Разместите на форме надпись (Label) и кнопку (Button).</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="task-label">Логика</span> Задание №2. Изменение программным путем</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <p>Напишите обработчик события <code>Click</code> для кнопки, который при нажатии меняет цвет формы на красный.</p>
+          <code>this.BackColor = Color.Red;</code>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="task-label">Углубление</span> Задание №3. Работа с видимостью</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <p>Используя свойства <code>Visible</code> (true/false), разработайте процедуру: при щелчке на форме кнопка становится видимой, а при двойном щелчке — исчезает.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Важно запомнить:</strong> Свойство <code>Name</code> — это уникальное имя объекта для системы, его менять не рекомендуется. Свойство <code>Text</code> — это то, что видит пользователь на экране.
+  </div>
+
+  <div class="reflection-card">
+    <h2>Рефлексия «Три М»</h2>
+    <p>Отметьте для себя:</p>
+    <ul>
+        <li>Три момента, которые сегодня получились лучше всего.</li>
+        <li>Один момент, который требует дополнительной доработки или остался непонятным.</li>
+    </ul>
+    <p><b>Домашнее задание:</b> Выучить определения «объект» и «свойство»</p>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const content = header.nextElementSibling;
+      const isOpen = content.style.display === 'block';
+      document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+      content.style.display = isOpen ? 'none' : 'block';
+    });
+  });
+</script>
+
+</body>
+</html>

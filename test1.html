@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Итоговый тест за Раздел 1</title>
+<style>
+  /* Фирменный стиль ваших уроков */
+  body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #f4f7f9; line-height: 1.6; color: #333; }
+  .container { max-width: 1100px; margin: auto; padding: 20px; }
+  h1 { text-align: center; color: #1a237e; font-size: 32px; margin-bottom: 5px; }
+  .subtitle { text-align: center; font-weight: bold; color: #5c6bc0; display: block; margin-bottom: 25px; text-transform: uppercase; }
+  
+  .card { background: #fff; border-radius: 15px; padding: 30px; margin-bottom: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-top: 6px solid #1e88e5; }
+  .card h2 { margin-top: 0; color: #1a237e; border-bottom: 2px solid #e3f2fd; padding-bottom: 12px; font-size: 24px; }
+  
+  /* Стили теста */
+  .progress-container { margin-bottom: 20px; }
+  .progress-bar { height: 10px; background: #eee; border-radius: 5px; overflow: hidden; }
+  #progress-fill { height: 100%; background: #4caf50; width: 0%; transition: width 0.3s; }
+  
+  .question-block { display: none; animation: fadeIn 0.4s; }
+  .question-block.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .options { display: grid; gap: 10px; margin-top: 20px; }
+  .option { 
+    background: #f8f9fa; 
+    border: 2px solid #dee2e6; 
+    padding: 15px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    transition: 0.2s;
+    font-weight: 500;
+  }
+  .option:hover { background: #eef2f7; border-color: #1e88e5; }
+  .option.selected { background: #e3f2fd; border-color: #1e88e5; color: #1565c0; box-shadow: 0 2px 8px rgba(30,136,229,0.2); }
+
+  .controls { display: flex; justify-content: space-between; margin-top: 30px; gap: 10px; }
+  button { 
+    padding: 12px 25px; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    text-transform: uppercase;
+    transition: 0.3s;
+  }
+  .btn-prev { background: #6c757d; color: white; }
+  .btn-next { background: #1e88e5; color: white; }
+  .btn-finish { background: #4caf50; color: white; display: none; }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Результаты */
+  #result-screen { text-align: center; display: none; }
+  .score-circle { 
+    width: 150px; height: 150px; background: #1a237e; color: white; 
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+    font-size: 36px; margin: 20px auto; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  .feedback-card { background: #e8f5e9; border: 2px solid #4caf50; padding: 20px; border-radius: 15px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Итоговый тест за Раздел 1</h1>
+  <span class="subtitle">Основы программирования и ООП на C#</span>
+
+  <div class="card" id="quiz-screen">
+    <div class="progress-container">
+      <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px;">
+          <span id="status-text" style="font-weight: bold; color: #5c6bc0;">Вопрос 1 из 15</span>
+          <span id="progress-percent" style="font-weight: bold; color: #5c6bc0;">0%</span>
+      </div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+
+    <div id="questions-container">
+      </div>
+
+    <div class="controls">
+      <button class="btn-prev" id="prevBtn" onclick="move(-1)" disabled>Назад</button>
+      <button class="btn-next" id="nextBtn" onclick="move(1)">Вперед</button>
+      <button class="btn-finish" id="finishBtn" onclick="calculateResult()">Завершить тест</button>
+    </div>
+  </div>
+
+  <div class="card" id="result-screen">
+    <h2 style="border:none;">Результаты тестирования</h2>
+    <div class="score-circle" id="final-score">0/15</div>
+    <div class="feedback-card">
+      <p id="feedback-text" style="font-size: 18px; margin: 0; font-weight: bold; color: #2e7d32;"></p>
+    </div>
+    <br>
+    <button class="btn-next" onclick="location.reload()">Пройти еще раз</button>
+  </div>
+</div>
+
+<script>
+    const quizData = [
+        { q: "Какой принцип ООП описывает создание иерархии классов, где подклассы получают свойства родителя?", a: ["Абстракция", "Наследование", "Инкапсуляция", "Полиморфизм"], c: 1 },
+        { q: "К какому типу относится событие (event) в языке C#?", a: ["К классу", "К интерфейсу", "К специальному виду делегата", "К перечислению"], c: 2 },
+        { q: "Какой элемент WinForms используется для выбора одного варианта из группы?", a: ["CheckBox", "ComboBox", "RadioButton", "ListBox"], c: 2 },
+        { q: "Как называется этап разработки, на котором создаются диаграммы классов и схемы БД?", a: ["Анализ требований", "Проектирование", "Кодирование", "Тестирование"], c: 1 },
+        { q: "Если информация актуальна, это означает, что она:", a: ["Правдива", "Доступна всем", "Важна в данный момент", "Кратко изложена"], c: 2 },
+        { q: "Какая конструкция используется для многократного повторения кода?", a: ["if-else", "switch", "while", "using"], c: 2 },
+        { q: "Что такое 'Экземпляр класса'?", a: ["Сам код класса", "Объект, созданный по шаблону класса", "Статический метод", "Пространство имен"], c: 1 },
+        { q: "Какое свойство информации отвечает за отсутствие ошибок и искажений?", a: ["Полнота", "Достоверность", "Защищенность", "Ценность"], c: 1 },
+        { q: "Какой оператор C# позволяет 'безопасно' вызвать событие, проверяя его на null?", a: ["!", "?.", "??", "as"], c: 1 },
+        { q: "В разветвляющемся алгоритме, какой блок выполняется, если условие в 'if' ложно?", a: ["then", "else", "finally", "catch"], c: 1 },
+        { q: "Что определяет интерфейс (interface) в C#?", a: ["Реализацию методов", "Поля данных", "Контракт (набор методов без реализации)", "Конструкторы"], c: 2 },
+        { q: "На каком этапе ПО происходит проверка кода на соответствие ТЗ?", a: ["Проектирование", "Внедрение", "Тестирование", "Поддержка"], c: 2 },
+        { q: "Какое ключевое слово используется для создания объекта класса?", a: ["start", "create", "new", "init"], c: 2 },
+        { q: "Как расшифровывается GUI?", a: ["Global Unit Interface", "Graphical User Interface", "General Utility Icon", "General User Instance"], c: 1 },
+        { q: "Какой логический оператор соответствует условию 'И'?", a: ["||", "!", "&&", "=="], c: 2 }
+    ];
+
+    let currentStep = 0;
+    let answers = new Array(quizData.length).fill(null);
+
+    function initQuiz() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = ''; // Очистка на всякий случай
+
+        quizData.forEach((data, i) => {
+            const stepDiv = document.createElement('div');
+            stepDiv.className = `question-block ${i === 0 ? 'active' : ''}`;
+            stepDiv.innerHTML = `<h2>${data.q}</h2><div class="options"></div>`;
+            
+            const optionsBox = stepDiv.querySelector('.options');
+            data.a.forEach((opt, optIdx) => {
+                const btn = document.createElement('div');
+                btn.className = 'option';
+                // Восстановление выбранного ответа при навигации назад
+                if (answers[i] === optIdx) btn.classList.add('selected');
+                
+                btn.innerText = opt;
+                btn.onclick = () => select(i, optIdx);
+                optionsBox.appendChild(btn);
+            });
+            container.appendChild(stepDiv);
+        });
+        updateProgress();
+    }
+
+    function select(qIdx, aIdx) {
+        answers[qIdx] = aIdx;
+        const currentBlock = document.querySelectorAll('.question-block')[qIdx];
+        const currentOptions = currentBlock.querySelectorAll('.option');
+        currentOptions.forEach((opt, i) => {
+            opt.classList.toggle('selected', i === aIdx);
+        });
+    }
+
+    function updateProgress() {
+        const progressVal = ((currentStep + 1) / quizData.length * 100);
+        document.getElementById('status-text').innerText = `Вопрос ${currentStep + 1} из ${quizData.length}`;
+        document.getElementById('progress-percent').innerText = Math.round(progressVal) + '%';
+        document.getElementById('progress-fill').style.width = progressVal + '%';
+    }
+
+    function move(delta) {
+        const blocks = document.querySelectorAll('.question-block');
+        blocks[currentStep].classList.remove('active');
+        currentStep += delta;
+        blocks[currentStep].classList.add('active');
+
+        // Управление состоянием кнопок
+        document.getElementById('prevBtn').disabled = currentStep === 0;
+        
+        if (currentStep === quizData.length - 1) {
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('finishBtn').style.display = 'inline-block';
+        } else {
+            document.getElementById('nextBtn').style.display = 'inline-block';
+            document.getElementById('finishBtn').style.display = 'none';
+        }
+        
+        updateProgress();
+    }
+
+    function calculateResult() {
+        if (answers.includes(null)) {
+            alert("Пожалуйста, ответьте на все вопросы перед завершением!");
+            return;
+        }
+
+        let score = 0;
+        answers.forEach((ans, i) => {
+            if(ans === quizData[i].c) score++;
+        });
+
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'block';
+        document.getElementById('final-score').innerText = `${score}/${quizData.length}`;
+        
+        let feedback = "";
+        if(score === quizData.length) feedback = "Идеально! Вы мастер C# и ООП!";
+        else if(score > 10) feedback = "Отличный результат! Вы уверенно владеете материалом.";
+        else if(score > 7) feedback = "Хороший результат, но некоторые темы стоит повторить.";
+        else feedback = "Вам стоит еще раз изучить лекции по ООП и типам данных.";
+        
+        document.getElementById('feedback-text').innerText = feedback;
+    }
+
+    initQuiz();
+</script>
+
+</body>
+</html>

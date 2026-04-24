@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14. Дополненная реальность с помощью маркеров</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">Содержание</div>
+    
+    <div class="sidebar-category">Программирование в C#. Основы ООП</div>
+    <div class="sidebar-links">
+        <a href="1.html">1 Основы ООП. Интерфейс приложения</a>
+        <a href="2.html">2 Обработка событий. Решение задач</a>
+        <a href="3.html">3 Практическая Обработка событий. Решение задач</a>
+        <a href="4.html">4 Решение задач с использованием разветвляющихся алгоритмов</a>
+        <a href="5.html">5 Решение практических задач. Компоненты списков</a>
+        <a href="6.html">6 Проектирование прикладного ПО</a>
+        <a href="7.html">7. Преобразование типов данных. Проектные задачи</a>
+        <a href="8.html">8 Этапы разработки ПО.</a>
+        <a href="9.html">9 Дружественный интерфейс. Разработка проекта</a>
+        <a href="test1.html" class="sidebar-test">Итоговый тест за Раздел 1</a>
+    </div>
+
+    <div class="sidebar-category">Введение в дополненную реальность</div>
+    <div class="sidebar-links">
+        <a href="10.html">10 Введение в виртуальную и дополненную реальность</a>
+        <a href="11.html">11 Онлайн-сервисы для создания дополненной реальности</a>
+        <a href="12.html">12 Практическая работа. Создание дополненной реальности с помощью маркеров в Web-AR studio</a>
+        <a href="test2.html" class="sidebar-test">Итоговый тест за Раздел 2</a>
+    </div>
+
+    <div class="sidebar-category">Создание дополненной реальности в Unity</div>
+    <div class="sidebar-links">
+        <a href="13.html">13 Введение в программирование в Unity</a>
+        <a href="14.html">14 Дополненная реальность с помощью маркеров</a>
+        <a href="15.html">15 Дополненная реальность с помощью маркеров</a>
+        <a href="16.html">16 Дополненная реальность с помощью маркеров. Практическая работа</a>
+        <a href="17.html">17 Основы и жизненный цикл AR</a>
+        <a href="18.html">18 Мировые координаты и привязка объектов</a>
+        <a href="19.html">19 Плоскости и обнаружение поверхностей</a>
+        <a href="20.html">20 AR Plane</a>
+        <a href="21.html">21 Интерактив и физическое взаимодействие</a>
+        <a href="22.html">22 Работа с изображениями и объектами (Маркеры)</a>
+        <a href="23.html">23 Продвинутая геометрия: Лица и Меши</a>
+        <a href="24.html">24 AR Face. Практическая работа</a>
+        <a href="25.html">25 Разработка проекта</a>
+        <a href="test3.html" class="sidebar-test">Итоговый тест за Раздел 3</a>
+    </div>
+
+    <a href="index.html" class="btn-home-white">На главную</a>
+</div>
+
+<div class="container">
+  <h1>Дополненная реальность с помощью маркеров</h1>
+  <span class="subtitle">Image Tracking и работа в Vuforia Engine</span>
+
+  <div class="card">
+    <h2>1. Теория: Маркерная AR</h2>
+    <p><strong>Маркерная AR</strong> — технология, где виртуальный контент "привязывается" к физическому изображению (маркеру), которое камера распознает по уникальным точкам.</p>
+    
+    <div class="table-wrapper">
+        <table>
+          <tr><th>Понятие</th><th>Описание</th></tr>
+          <tr><td><code>ARCamera</code></td><td>Заменяет стандартную камеру Unity для работы AR.</td></tr>
+          <tr><td><code>Image Target</code></td><td>Контейнер для маркера, к которому крепятся 3D-объекты.</td></tr>
+          <tr><td><code>License Key</code></td><td>Ключ активации Vuforia (берется на портале).</td></tr>
+          <tr><td><code>Database</code></td><td>Пакет с вашими маркерами для импорта в Unity.</td></tr>
+        </table>
+    </div>
+
+    <p><b>Качества идеального маркера:</b> контрастность, отсутствие повторяющихся узоров, много мелких деталей ("фич").</p>
+  </div>
+
+<div class="card">
+  <h2>Интерактивная проверка (Квиз)</h2>
+  
+  <div id="quiz-box" class="quiz-box">
+    <p id="question-text" class="question-text"></p>
+    
+    <div id="options-container" class="options-container"></div>
+    
+    <div id="feedback" class="feedback"></div>
+    
+    <div style="margin-top: 20px;">
+      <button id="next-btn" class="next-btn" onclick="nextQuestion()">Далее</button>
+    </div>
+  </div>
+
+  <div id="result-box" style="display:none; text-align:center;">
+      <h3 style="color: #1e88e5; font-size: 24px;">Тест пройден!</h3>
+      <p id="final-score" style="font-size: 1.5em; font-weight: bold; margin: 20px 0; color: #1a237e;"></p>
+      <button class="next-btn" style="display:inline-block;" onclick="location.reload()">Начать заново</button>
+  </div>
+</div>
+
+  <div class="card">
+    <h2>Практические задания</h2>
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="task-label">Анализ</span> Оценка маркера</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <p><b>Задание:</b> Сравните QR-код и белый лист. Какое из них Vuforia оценит выше? Почему белый лист не может быть маркером?</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="task-label">Unity</span> Уровни разработки</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <p><b>Уровень A:</b> Настройте ARCamera и удалите Main Camera.</p>
+          <p><b>Уровень B:</b> Создайте Image Target и закрепите за ним 3D-куб.</p>
+          <p><b>Уровень C:</b> Настройте анимацию персонажа, который появляется при виде маркера.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Совет:</strong> Избегайте глянцевых поверхностей. Блики света "стирают" опорные точки маркера для камеры.
+  </div>
+
+  <div class="reflection-card">
+    <h2>Рефлексия</h2>
+    <p><b>Результат:</b> Сегодня я научился создавать Image Target и работать с Vuforia Portal.</p>
+  </div>
+</div>
+
+<script>
+  // Аккордеон
+  document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const content = header.nextElementSibling;
+      const isOpen = content.style.display === 'block';
+      document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+      content.style.display = isOpen ? 'none' : 'block';
+    });
+  });
+
+  // Логика квиза
+  const questions = [
+    { q: "Какой объект заменяет обычную камеру при работе с Vuforia?", o: ["Main Camera", "ARCamera", "TargetCamera"], c: 1, h: "ARCamera содержит необходимые скрипты для связи с движком Vuforia." },
+    { q: "Где создается база данных маркеров?", o: ["В Google Drive", "Внутри Unity", "На Vuforia Developer Portal"], c: 2, h: "Сначала изображения загружаются на портал Vuforia для анализа, а затем скачиваются как Unity Package." },
+    { q: "Как виртуальный объект должен располагаться относительно Image Target?", o: ["Должен быть дочерним (вложенным)", "Отдельно в корне сцены", "Выше в иерархии"], c: 0, h: "Только дочерние объекты 'прилипают' к маркеру при его перемещении." },
+    { q: "Что такое License Key?", o: ["Пароль от Unity", "Идентификатор доступа к Vuforia Engine", "Ключ от Windows"], c: 1, h: "Без этого ключа в настройках Vuforia Configuration AR-функции не запустятся." },
+    { q: "Лучшее изображение для маркера — это:", o: ["Однотонный градиент", "Размытое фото", "Контрастное фото с деталями"], c: 2, h: "Vuforia ищет углы и контрастные перепады. Чем их больше, тем стабильнее AR." }
+  ];
+
+  let currentQ = 0, score = 0;
+
+  function showQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('question-text').innerText = q.q;
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+    q.o.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option'; btn.innerText = opt;
+      btn.onclick = () => {
+        const btns = document.querySelectorAll('.quiz-option');
+        btns.forEach(b => b.style.pointerEvents = 'none');
+        if(i === q.c) { btn.classList.add('correct'); score++; } 
+        else { btn.classList.add('wrong'); btns[q.c].classList.add('correct'); }
+        document.getElementById('feedback').innerHTML = `<b>Разбор:</b> ${q.h}`;
+        document.getElementById('feedback').style.display = 'block';
+        document.getElementById('next-btn').style.display = 'block';
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  function nextQuestion() {
+    currentQ++;
+    document.getElementById('feedback').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+    if(currentQ < questions.length) showQuestion();
+    else {
+      document.getElementById('quiz-box').style.display = 'none';
+      document.getElementById('result-box').style.display = 'block';
+      document.getElementById('final-score').innerText = `Результат: ${score} из ${questions.length}`;
+    }
+  }
+  showQuestion();
+</script>
+</body>
+</html>

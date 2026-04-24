@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5. Решение практических задач. Компоненты списков: ComboBox и ListBox</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">Содержание</div>
+    
+    <div class="sidebar-category">Программирование в C#. Основы ООП</div>
+    <div class="sidebar-links">
+        <a href="1.html">1 Основы ООП. Интерфейс приложения</a>
+        <a href="2.html">2 Обработка событий. Решение задач</a>
+        <a href="3.html">3 Практическая Обработка событий. Решение задач</a>
+        <a href="4.html">4 Решение задач с использованием разветвляющихся алгоритмов</a>
+        <a href="5.html">5 Решение практических задач. Компоненты списков</a>
+        <a href="6.html">6 Проектирование прикладного ПО</a>
+        <a href="7.html">7. Преобразование типов данных. Проектные задачи</a>
+        <a href="8.html">8 Этапы разработки ПО.</a>
+        <a href="9.html">9 Дружественный интерфейс. Разработка проекта</a>
+        <a href="test1.html" class="sidebar-test">Итоговый тест за Раздел 1</a>
+    </div>
+
+    <div class="sidebar-category">Введение в дополненную реальность</div>
+    <div class="sidebar-links">
+        <a href="10.html">10 Введение в виртуальную и дополненную реальность</a>
+        <a href="11.html">11 Онлайн-сервисы для создания дополненной реальности</a>
+        <a href="12.html">12 Практическая работа. Создание дополненной реальности с помощью маркеров в Web-AR studio</a>
+        <a href="test2.html" class="sidebar-test">Итоговый тест за Раздел 2</a>
+    </div>
+
+    <div class="sidebar-category">Создание дополненной реальности в Unity</div>
+    <div class="sidebar-links">
+        <a href="13.html">13 Введение в программирование в Unity</a>
+        <a href="14.html">14 Дополненная реальность с помощью маркеров</a>
+        <a href="15.html">15 Дополненная реальность с помощью маркеров</a>
+        <a href="16.html">16 Дополненная реальность с помощью маркеров. Практическая работа</a>
+        <a href="17.html">17 Основы и жизненный цикл AR</a>
+        <a href="18.html">18 Мировые координаты и привязка объектов</a>
+        <a href="19.html">19 Плоскости и обнаружение поверхностей</a>
+        <a href="20.html">20 AR Plane</a>
+        <a href="21.html">21 Интерактив и физическое взаимодействие</a>
+        <a href="22.html">22 Работа с изображениями и объектами (Маркеры)</a>
+        <a href="23.html">23 Продвинутая геометрия: Лица и Меши</a>
+        <a href="24.html">24 AR Face. Практическая работа</a>
+        <a href="25.html">25 Разработка проекта</a>
+        <a href="test3.html" class="sidebar-test">Итоговый тест за Раздел 3</a>
+    </div>
+
+    <a href="index.html" class="btn-home-white">На главную</a>
+</div>
+
+<div class="container">
+  <h1>Решение практических задач. Компоненты списков</h1>
+  <span class="subtitle"></span>
+
+  <div class="card">
+    <h2>Проблема интерфейса</h2>
+    <p>Представьте, что в приложении нужно выбрать один из 17 регионов Казахстана. Удобно ли создавать 17 отдельных кнопок? <b>Нет.</b> Это перегружает интерфейс и мешает пользователю.</p>
+    <p>Для решения этой задачи в C# используются специальные компоненты — <b>списки</b>.</p>
+    
+  </div>
+
+  <div class="card">
+    <h2>1. Справочник компонентов</h2>
+    <table>
+      <tr>
+        <th>Компонент</th>
+        <th>Описание</th>
+        <th>Основное свойство</th>
+      </tr>
+      <tr>
+        <td><b>ComboBox</b></td>
+        <td>Выпадающий список. Экономит место на форме.</td>
+        <td><code>Items</code> (коллекция элементов)</td>
+      </tr>
+      <tr>
+        <td><b>ListBox</b></td>
+        <td>Развернутый список. Видны сразу несколько элементов.</td>
+        <td><code>SelectedItem</code> (выбранный элемент)</td>
+      </tr>
+    </table>
+
+    <h3>Программное управление</h3>
+    <p>Чтобы вывести выбранный из списка текст в метку (Label), используется следующий код:</p>
+    <code>
+// Получение выбранного текста
+label1.Text = comboBox1.SelectedItem.ToString();
+
+// Очистка всех элементов списка
+listBox1.Items.Clear();
+    </code>
+  </div>
+
+  <div class="card">
+    <h2>2. Практическая работа: Проект «My Country»</h2>
+    
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="task-label">Парная работа</span> Задание: Города Казахстана</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <p>Разделитесь на пары и создайте приложение для знакомства с городами Казахстана.</p>
+          <ol>
+            <li>Добавьте на форму <b>ComboBox</b>. В свойстве <code>Items</code> через редактор добавьте: <i>Астана, Алматы, Шымкент, Павлодар</i>.</li>
+            <li>Добавьте <b>Label</b> для вывода информации.</li>
+            <li>Задание: при выборе города в списке, в Label должен отображаться год его основания или главная достопримечательность.</li>
+          </ol>
+          <div class="tip-box">
+            <strong>Подсказка:</strong> Используйте событие <code>SelectedIndexChanged</code> и оператор <code>if</code> или <code>switch</code> для проверки выбранного индекса.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span><span class="status-badge">Сложный уровень</span> Дифференциация</span>
+          <span>▼</span>
+        </div>
+        <div class="accordion-content">
+          <p>Для тех, кто выполнил основное задание быстро:</p>
+          <ul>
+            <li>Добавьте компонент <b>PictureBox</b>.</li>
+            <li>Запрограммируйте смену изображения (фото города) в зависимости от выбранного пункта в списке.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reflection-card">
+    <h2>Рефлексия «Плюс — минус — интересно»</h2>
+    <p>Оцените свою работу со списками сегодня:</p>
+    <div class="flex-row">
+        <div class="flex-item">➕<br><b>Плюс</b><br><small>Что получилось лучше всего?</small></div>
+        <div class="flex-item">➖<br><b>Минус</b><br><small>Что вызвало затруднение?</small></div>
+        <div class="flex-item">💎<br><b>Интересно</b><br><small>Что нового узнали?</small></div>
+    </div>
+  </div>
+
+  <div class="homework-card">
+    <h2>Домашнее задание</h2>
+    <ul>
+        <li><b>Теория:</b> Выучить свойства <code>Items</code> и методы <code>Add()</code>, <code>Clear()</code>.</li>
+        <li><b>В тетради:</b> Напишите строку кода, которая программно добавляет элемент "Караганда" в список <code>listBox1</code>.</li>
+        <li><b>Анализ:</b> Найдите примеры использования выпадающих списков на портале <i>eGov.kz</i>.</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const content = header.nextElementSibling;
+      const isOpen = content.style.display === 'block';
+      document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+      content.style.display = isOpen ? 'none' : 'block';
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>20. Практическая работа</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">Содержание</div>
+    
+    <div class="sidebar-category">Программирование в C#. Основы ООП</div>
+    <div class="sidebar-links">
+        <a href="1.html">1 Основы ООП. Интерфейс приложения</a>
+        <a href="2.html">2 Обработка событий. Решение задач</a>
+        <a href="3.html">3 Практическая Обработка событий. Решение задач</a>
+        <a href="4.html">4 Решение задач с использованием разветвляющихся алгоритмов</a>
+        <a href="5.html">5 Решение практических задач. Компоненты списков</a>
+        <a href="6.html">6 Проектирование прикладного ПО</a>
+        <a href="7.html">7. Преобразование типов данных. Проектные задачи</a>
+        <a href="8.html">8 Этапы разработки ПО.</a>
+        <a href="9.html">9 Дружественный интерфейс. Разработка проекта</a>
+        <a href="test1.html" class="sidebar-test">Итоговый тест за Раздел 1</a>
+    </div>
+
+    <div class="sidebar-category">Введение в дополненную реальность</div>
+    <div class="sidebar-links">
+        <a href="10.html">10 Введение в виртуальную и дополненную реальность</a>
+        <a href="11.html">11 Онлайн-сервисы для создания дополненной реальности</a>
+        <a href="12.html">12 Практическая работа. Создание дополненной реальности с помощью маркеров в Web-AR studio</a>
+        <a href="test2.html" class="sidebar-test">Итоговый тест за Раздел 2</a>
+    </div>
+
+    <div class="sidebar-category">Создание дополненной реальности в Unity</div>
+    <div class="sidebar-links">
+        <a href="13.html">13 Введение в программирование в Unity</a>
+        <a href="14.html">14 Дополненная реальность с помощью маркеров</a>
+        <a href="15.html">15 Дополненная реальность с помощью маркеров</a>
+        <a href="16.html">16 Дополненная реальность с помощью маркеров. Практическая работа</a>
+        <a href="17.html">17 Основы и жизненный цикл AR</a>
+        <a href="18.html">18 Мировые координаты и привязка объектов</a>
+        <a href="19.html">19 Плоскости и обнаружение поверхностей</a>
+        <a href="20.html">20 AR Plane</a>
+        <a href="21.html">21 Интерактив и физическое взаимодействие</a>
+        <a href="22.html">22 Работа с изображениями и объектами (Маркеры)</a>
+        <a href="23.html">23 Продвинутая геометрия: Лица и Меши</a>
+        <a href="24.html">24 AR Face. Практическая работа</a>
+        <a href="25.html">25 Разработка проекта</a>
+        <a href="test3.html" class="sidebar-test">Итоговый тест за Раздел 3</a>
+    </div>
+
+    <a href="index.html" class="btn-home-white">На главную</a>
+</div>
+
+<div class="container">
+    <h1>Практическая работа. 
+    <br>«AR Plane: Обнаружение плоскостей и размещение объектов»</h1>
+    <div class="intro">
+        <strong>Описание:</strong> В ходе работы мы настроим систему AR Foundation для распознавания поверхностей и создадим алгоритм, позволяющий устанавливать 3D-модели в реальном пространстве по нажатию на экран.
+    </div>
+
+    <div class="card">
+        <h2>Этап 1. Настройка компонентов обнаружения</h2>
+        
+        <div class="step">
+            <p class="step-desc">1. Настройка <b>AR Point Cloud Manager</b> на объекте AR Session Origin.</p>
+            <div class="img-box">
+                <img src="images/lesson27/1.png" alt="Рисунок 1">
+                <span class="img-caption">Рисунок 1</span>
+            </div>
+        </div>
+
+        <div class="step">
+            <p class="step-desc">2. Добавление <b>AR Plane Manager</b>.</p>
+            <div class="img-box">
+                <img src="images/lesson27/2.png" alt="Рисунок 2">
+                <span class="img-caption">Рисунок 2</span>
+            </div>
+        </div>
+
+        <div class="step">
+            <p class="step-desc">3. Выбор префаба облака точек.</p>
+            <div class="img-box">
+                <img src="images/lesson27/3.png" alt="Рисунок 3">
+                <span class="img-caption">Рисунок 3</span>
+            </div>
+        </div>
+
+        <div class="step">
+            <p class="step-desc">4. Настройка параметра <b>Point Cloud Prefab</b>.</p>
+            <div class="img-box">
+                <img src="images/lesson27/4.png" alt="Рисунок 4">
+                <span class="img-caption">Рисунок 4</span>
+            </div>
+        </div>
+
+        <div class="step">
+            <p class="step-desc">5. Настройка <b>Plane Prefab</b> в менеджере плоскостей.</p>
+            <div class="img-box">
+                <img src="images/lesson27/5.png" alt="Рисунок 5">
+                <span class="img-caption">Рисунок 5</span>
+            </div>
+        </div>
+
+        <div class="step">
+            <p class="step-desc">6. Подготовка к сборке проекта (Build Settings).</p>
+            <div class="img-box">
+                <img src="images/lesson27/6.png" alt="Рисунок 6">
+                <span class="img-caption">Рисунок 6</span>
+            </div>
+        </div>
+
+        <div class="step">
+            <p class="step-desc">7. Добавление компонента <b>AR Raycast Manager</b>.</p>
+            <div class="img-box">
+                <img src="images/lesson27/7.png" alt="Рисунок 7">
+                <span class="img-caption">Рисунок 7</span>
+            </div>
+        </div>
+
+        <div class="step">
+            <p class="step-desc">8. Добавление тестового <b>Cube</b> для проверки координат.</p>
+            <div class="img-box">
+                <img src="images/lesson27/8.png" alt="Рисунок 8">
+                <span class="img-caption">Рисунок 8</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Этап 2. Импорт и подготовка префаба</h2>
+        
+        <div class="step"><div class="img-box"><img src="images/lesson27/9.png" alt="Рисунок 9"><span class="img-caption">Рисунок 9. Поиск в Asset Store</span></div></div>
+        <div class="step"><div class="img-box"><img src="images/lesson27/10.png" alt="Рисунок 10"><span class="img-caption">Рисунок 10. Добавление в My Assets</span></div></div>
+        <div class="step"><div class="img-box"><img src="images/lesson27/11.png" alt="Рисунок 11"><span class="img-caption">Рисунок 11. Окно Package Manager</span></div></div>
+        <div class="step"><div class="img-box"><img src="images/lesson27/12.png" alt="Рисунок 12"><span class="img-caption">Рисунок 12. Импорт файлов</span></div></div>
+        
+        <div class="step">
+            <p class="step-desc">13. Переименуйте импортированную модель в <b>Car</b>.</p>
+            <div class="img-box">
+                <img src="images/lesson27/13.png" alt="Рисунок 13">
+                <span class="img-caption">Рисунок 13</span>
+            </div>
+        </div>
+
+        <div class="step"><div class="img-box"><img src="images/lesson27/14.png" alt="Рисунок 14"><span class="img-caption">Рисунок 14. Работа с папками</span></div></div>
+        <div class="step"><div class="img-box"><img src="images/lesson27/15.png" alt="Рисунок 15"><span class="img-caption">Рисунок 15. Создание финального префаба</span></div></div>
+    </div>
+
+    <div class="card">
+        <h2>Этап 3. Скриптинг</h2>
+        <div class="step">
+            <p class="step-desc">16-17. Создание папки Scripts и C# скрипта <b>ARPlaceOnPlane</b>.</p>
+            <div class="img-box"><img src="images/lesson27/16.png" alt="Рисунок 16"></div>
+            <div class="img-box"><img src="images/lesson27/17.png" alt="Рисунок 17"></div>
+        </div>
+
+        <div class="step">
+            <p class="step-desc">18. Написание кода управления.</p>
+            <div class="img-box"><img src="images/lesson27/18.png" alt="Рисунок 18"></div>
+            <div class="code-box">
+                <pre>
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.XR.ARFoundation;
+using UnityEngine.XR.ARSubsystems;
+
+public class ARPlaceOnPlane : MonoBehaviour {
+    public ARRaycastManager arRaycaster;
+    public GameObject placeObject;
+    GameObject spawnObject;
+
+    void Update() {
+        if (Input.touchCount > 0) {
+            Touch touch = Input.GetTouch(0);
+            List&lt;ARRaycastHit&gt; hits = new List&lt;ARRaycastHit&gt;();
+            if (arRaycaster.Raycast(touch.position, hits, TrackableType.Planes)) {
+                Pose hitPose = hits[0].pose;
+                if (!spawnObject) {
+                    spawnObject = Instantiate(placeObject, hitPose.position, hitPose.rotation);
+                } else {
+                    spawnObject.transform.position = hitPose.position;
+                    spawnObject.transform.rotation = hitPose.rotation;
+                }
+            }
+        }
+    }
+}
+                </pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Этап 4. Финальная настройка</h2>
+        <div class="step">
+            <p class="step-desc">19. Привязка объектов в Инспекторе.</p>
+            <div class="img-box">
+                <img src="images/lesson27/19.png" alt="Рисунок 19">
+                <span class="img-caption">Рисунок 19</span>
+            </div>
+        </div>
+        <div class="step"><div class="img-box"><img src="images/lesson27/20.png" alt="Рисунок 20"><span class="img-caption">Рисунок 20. Проверка Pose</span></div></div>
+        <div class="step"><div class="img-box"><img src="images/lesson27/21.png" alt="Рисунок 21"><span class="img-caption">Рисунок 21. Итоговый вид скрипта</span></div></div>
+    </div>
+
+<div class="tip-box">
+    <strong>💡 Полезный совет:</strong> Если ваша модель кажется слишком большой или «проваливается» сквозь пол, проверьте масштаб (Scale) префаба Car и убедитесь, что опорная точка (Pivot) модели находится у её основания.
+</div>
+
+<div class="card">
+  <h2>Практические задания</h2>
+  
+  <div class="accordion">
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span><span class="task-label">Анализ</span> Карточка №1. Визуальный анализ кода</span>
+        <span>▼</span>
+      </div>
+      <div class="accordion-content">
+        <p><b>Задание:</b> Найдите в коде строку <code>TrackableType.Planes</code>.</p>
+        <ul>
+          <li>Объясните, почему для размещения объекта мы используем именно этот тип данных, а не <code>PointCloud</code>.</li>
+          <li>В чем принципиальное различие между «точками» и «плоскостями» в AR?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span><span class="task-label">Творчество</span> Карточка №2. Модификация проекта</span>
+        <span>▼</span>
+      </div>
+      <div class="accordion-content">
+        <p><b>Задание:</b> Измените скрипт так, чтобы при каждом новом нажатии на экран создавался <b>НОВЫЙ</b> объект, а не перемещался старый.</p>
+        <div class="tip-box" style="margin-bottom: 10px; padding: 10px;">
+          <small><b>Подсказка:</b> Посмотрите в сторону метода <code>Instantiate</code> вместо простого изменения <code>transform.position</code>.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span><span class="task-label">Проект</span> Карточка №3. Кейс-стади</span>
+        <span>▼</span>
+      </div>
+      <div class="accordion-content">
+        <p>Спроектируйте AR-сцену для музея. Выберите режим детекции (Detection Mode) и опишите, как освещение в зале может повлиять на стабильность дополненной реальности.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleAccordion(header) {
+    const content = header.nextElementSibling;
+    const allContents = document.querySelectorAll('.accordion-content');
+    
+    // Закрываем другие открытые вкладки (опционально)
+    allContents.forEach(item => {
+        if (item !== content) item.style.display = 'none';
+    });
+
+    // Переключаем текущую
+    content.style.display = (content.style.display === 'block') ? 'none' : 'block';
+}
+</script>
+
+</body>
+</html>

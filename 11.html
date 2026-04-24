@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11. Онлайн-сервисы для создания дополненной реальности</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="sidebar-header">Содержание</div>
+    
+    <div class="sidebar-category">Программирование в C#. Основы ООП</div>
+    <div class="sidebar-links">
+        <a href="1.html">1 Основы ООП. Интерфейс приложения</a>
+        <a href="2.html">2 Обработка событий. Решение задач</a>
+        <a href="3.html">3 Практическая Обработка событий. Решение задач</a>
+        <a href="4.html">4 Решение задач с использованием разветвляющихся алгоритмов</a>
+        <a href="5.html">5 Решение практических задач. Компоненты списков</a>
+        <a href="6.html">6 Проектирование прикладного ПО</a>
+        <a href="7.html">7. Преобразование типов данных. Проектные задачи</a>
+        <a href="8.html">8 Этапы разработки ПО.</a>
+        <a href="9.html">9 Дружественный интерфейс. Разработка проекта</a>
+        <a href="test1.html" class="sidebar-test">Итоговый тест за Раздел 1</a>
+    </div>
+
+    <div class="sidebar-category">Введение в дополненную реальность</div>
+    <div class="sidebar-links">
+        <a href="10.html">10 Введение в виртуальную и дополненную реальность</a>
+        <a href="11.html">11 Онлайн-сервисы для создания дополненной реальности</a>
+        <a href="12.html">12 Практическая работа. Создание дополненной реальности с помощью маркеров в Web-AR studio</a>
+        <a href="test2.html" class="sidebar-test">Итоговый тест за Раздел 2</a>
+    </div>
+
+    <div class="sidebar-category">Создание дополненной реальности в Unity</div>
+    <div class="sidebar-links">
+        <a href="13.html">13 Введение в программирование в Unity</a>
+        <a href="14.html">14 Дополненная реальность с помощью маркеров</a>
+        <a href="15.html">15 Дополненная реальность с помощью маркеров</a>
+        <a href="16.html">16 Дополненная реальность с помощью маркеров. Практическая работа</a>
+        <a href="17.html">17 Основы и жизненный цикл AR</a>
+        <a href="18.html">18 Мировые координаты и привязка объектов</a>
+        <a href="19.html">19 Плоскости и обнаружение поверхностей</a>
+        <a href="20.html">20 AR Plane</a>
+        <a href="21.html">21 Интерактив и физическое взаимодействие</a>
+        <a href="22.html">22 Работа с изображениями и объектами (Маркеры)</a>
+        <a href="23.html">23 Продвинутая геометрия: Лица и Меши</a>
+        <a href="24.html">24 AR Face. Практическая работа</a>
+        <a href="25.html">25 Разработка проекта</a>
+        <a href="test3.html" class="sidebar-test">Итоговый тест за Раздел 3</a>
+    </div>
+
+    <a href="index.html" class="btn-home-white">На главную</a>
+</div>
+
+<div class="container">
+  <h1>Онлайн-сервисы для создания AR</h1>
+  <span class="subtitle">Практика создания: Маркеры, SLAM и Face Tracking</span>
+
+  <div class="card">
+    <h2>1. Технология SLAM и её этапы</h2>
+    <p><strong>SLAM (Simultaneous Localization and Mapping)</strong> — методология, позволяющая устройству одновременно определять свое местоположение в неизвестной среде и создавать карту этой среды.</p>
+    
+    
+
+    <p><b>Этапы процесса SLAM:</b></p>
+    <ul>
+      <li><strong>Получение данных:</strong> сенсоры (камеры, лидары, инерциальные блоки) собирают данные о среде.</li>
+      <li><strong>Определение местоположения:</strong> алгоритмы анализируют движение и сопоставляют изображения для оценки позиции устройства.</li>
+      <li><strong>Построение карты:</strong> создание 3D-модели или сетки окружающей среды.</li>
+    </ul>
+    <p>В AR это позволяет взаимодействовать с виртуальными объектами в реальном времени без использования маркеров.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Обзор онлайн-инструментов</h2>
+    <p>Для разработки дополненной реальности без установки ПО используются облачные сервисы:</p>
+    
+    <table>
+      <tr><th>Сервис</th><th>Возможности</th><th>Условия</th></tr>
+      <tr><td><code>MyWebAR</code></td><td>SLAM на поверхностях, QR-коды, маски лиц, 100 Мб памяти.</td><td>Есть бесплатный функционал (шаблоны, QR).</td></tr>
+      <tr><td><code>ZapWorks</code></td><td>Визуальный интерфейс без кода, поддержка 2D/3D/видео.</td><td>Бесплатно до 5 проектов.</td></tr>
+      <tr><td><code>8th Wall</code></td><td>WebAR через JavaScript/HTML, поддержка SLAM и сенсоров.</td><td>Бесплатно для базы, платно для продвинутых функций.</td></tr>
+      <tr><td><code>AR.js</code></td><td>JavaScript-библиотека для маркеров, плоскостей и SLAM.</td><td>Полностью бесплатная (Open Source).</td></tr>
+      <tr><td><code>EchoAR</code></td><td>Облачная платформа: хранение 3D-моделей до 2 Гб, API.</td><td>Бесплатно до 2 Гб данных.</td></tr>
+    </table>
+  </div>
+
+<div class="card">
+    <h2>Интерактивная проверка (Квиз)</h2>
+    
+    <div id="quiz-box" class="quiz-box">
+      <p id="question-text" class="question-text"></p>
+      
+      <div id="options-container" class="options-container"></div>
+      
+      <div id="feedback" class="feedback"></div>
+      
+      <div style="margin-top: 20px;">
+        <button id="next-btn" class="next-btn" onclick="nextQuestion()">Следующий вопрос</button>
+      </div>
+    </div>
+
+    <div id="result-box" style="display:none; text-align:center;">
+        <h3 style="color: #1e88e5;">Тест пройден!</h3>
+        <p id="final-score" style="font-size: 1.2em; font-weight: bold; margin: 20px 0;"></p>
+        <button class="next-btn" style="display:inline-block;" onclick="location.reload()">Начать заново</button>
+    </div>
+</div>
+
+  <div class="card">
+    <h2>Практические задания</h2>
+    <div class="accordion">
+      <div class="accordion-item">
+        <div class="accordion-header"><span><span class="task-label"></span> Использование технологии SLAM</span><span>▼</span></div>
+        <div class="accordion-content">
+          <p>Реализуйте проект "Мебель в комнате". Используйте отслеживание горизонтальных плоскостей. Настройте жесты масштабирования.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header"><span><span class="task-label"></span> Трекинг лица (Face Tracking)</span><span>▼</span></div>
+        <div class="accordion-content">
+          <p>Создайте AR-маску, используя <b>MyWebAR</b> или <b>ZapWorks</b>. Привяжите виртуальный объект к точкам лица.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>💡 Совет:</strong> Поверхности без текстур (белые стены) или зеркала распознаются плохо. Для SLAM выбирайте хорошо освещенные места с деталями на полу.
+  </div>
+</div>
+
+<script>
+  // Аккордеон
+  document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const content = header.nextElementSibling;
+      const isOpen = content.style.display === 'block';
+      document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+      content.style.display = isOpen ? 'none' : 'block';
+    });
+  });
+
+  // Логика квиза
+  const questions = [
+    { q: "Что означает аббревиатура SLAM?", o: ["Быстрое создание масок", "Одновременная локализация и построение карты", "Тип дополненной реальности"], c: 1, h: "Simultaneous Localization and Mapping." },
+    { q: "Какой сервис полностью бесплатен и имеет открытый код?", o: ["8th Wall", "AR.js", "Vuforia"], c: 1, h: "AR.js — бесплатная и открытая библиотека." },
+    { q: "В чем преимущество SLAM для AR-приложений?", o: ["Не нужны маркеры", "Работает без камер", "Нужен только QR-код"], c: 0, h: "SLAM определяет положение без маркеров или известных данных о среде." },
+    { q: "Какой объем памяти доступен в бесплатном плане MyWebAR?", o: ["1 Гб", "100 Мб", "500 Мб"], c: 1, h: "В бесплатном плане доступно 100 мБ." },
+    { q: "Какие поверхности распознаются AR-устройствами хуже всего?", o: ["Текстурированные (ковер)", "Белые или зеркальные", "Горизонтальные"], c: 1, h: "Однотонные и зеркальные поверхности плохо распознаются." }
+  ];
+
+  let currentQ = 0, score = 0;
+  function showQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('question-text').innerText = q.q;
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+    q.o.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option'; btn.innerText = opt;
+      btn.onclick = () => {
+        const btns = document.querySelectorAll('.quiz-option');
+        btns.forEach(b => b.style.pointerEvents = 'none');
+        if(i === q.c) { btn.classList.add('correct'); score++; } 
+        else { btn.classList.add('wrong'); btns[q.c].classList.add('correct'); }
+        document.getElementById('feedback').innerHTML = `<b>Разбор:</b> ${q.h}`;
+        document.getElementById('feedback').style.display = 'block';
+        document.getElementById('next-btn').style.display = 'block';
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  function nextQuestion() {
+    currentQ++;
+    document.getElementById('feedback').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+    if(currentQ < questions.length) showQuestion();
+    else {
+      document.getElementById('quiz-box').style.display = 'none';
+      document.getElementById('result-box').style.display = 'block';
+      document.getElementById('final-score').innerText = `Верно: ${score} из ${questions.length}`;
+    }
+  }
+  showQuestion();
+</script>
+</body>
+</html>
